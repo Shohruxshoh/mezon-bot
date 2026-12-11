@@ -27,7 +27,7 @@ from ..models import (
     VideoView,
     utcnow,
 )
-from ..services import jobs, membership, notify
+from ..services import jobs, membership, notify, video_opt
 from ..services.access import grant_subscription, month_key, require_subscriptions
 from ..services.sales import decide_payment
 from ..utils import esc, from_local, pretty_phone
@@ -254,7 +254,7 @@ async def chapter_questions(num: int, s: AsyncSession = Depends(get_session)):
                 "num": q.num,
                 "image": f"/media/{q.image}",
                 "answer": q.answer,
-                "video": {"id": v.id, "size": v.size, "title": v.title} if v else None,
+                "video": {"id": v.id, "size": v.size, "title": v.title, "optimized": v.optimized} if v else None,
             }
             for q, v in rows
         ],
@@ -325,7 +325,8 @@ async def question_video(qid: int, file: UploadFile = File(...), s: AsyncSession
     await s.commit()
     if old:
         await _drop_video_if_unused(s, old)
-    return {"video": {"id": v.id, "size": size}}
+    video_opt.enqueue(v.id)
+    return {"video": {"id": v.id, "size": size, "optimized": False}}
 
 
 @router.delete("/questions/{qid}/video")

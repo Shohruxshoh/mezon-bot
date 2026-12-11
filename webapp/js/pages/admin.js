@@ -193,7 +193,7 @@ async function questions(el) {
           </div>
           <div class="qwrap"><img src="${q.image}" alt="" loading="lazy" style="border-radius:8px;border:1px solid #eee"><span class="qno">${q.num}</span></div>
           <div class="row">
-            <div class="grow small">${q.video ? `🎬 Video bor · ${mb(q.video.size)}` : `<span class="muted">Video yo'q</span>`}</div>
+            <div class="grow small">${q.video ? `🎬 Video bor · ${mb(q.video.size)}${q.video.optimized ? "" : ` · <span class="muted">⏳ siqilmoqda</span>`}` : `<span class="muted">Video yo'q</span>`}</div>
             ${q.video ? `<button class="btn sm ghost" data-del>🗑</button>` : ""}
             <label class="btn sm ${q.video ? "ghost" : "primary"} filebtn">${q.video ? "Almashtirish" : "⬆ Video yuklash"}<input type="file" accept="video/mp4,video/*" data-up></label>
           </div>

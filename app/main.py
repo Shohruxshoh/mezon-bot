@@ -15,7 +15,7 @@ from .bot.handlers import router as bot_router
 from .config import ROOT, settings
 from .db import Session, get_settings, init_db
 from .routers import admin, olympiads, sales, tests, users, videos
-from .services import jobs, membership
+from .services import jobs, membership, video_opt
 from .services.membership import handle
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -56,6 +56,7 @@ async def lifespan(app: FastAPI):
         await setup_bot()
         tasks.append(asyncio.create_task(dp.start_polling(bot, handle_signals=False)))
     tasks.append(asyncio.create_task(jobs.loop()))
+    tasks.append(asyncio.create_task(video_opt.worker()))
     yield
     for t in tasks:
         t.cancel()

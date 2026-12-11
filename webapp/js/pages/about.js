@@ -1,4 +1,5 @@
 import { contacts, esc, money, sheet } from "../ui.js";
+import { enlargeButton } from "./video.js";
 
 const TOC = [
   "Natural sonlar va ular ustida amallar", "Hisoblash amallariga doir misol va masalalar", "Taqqoslashlar",
@@ -72,10 +73,11 @@ export async function render(el) {
     </div>`;
 
   el.querySelectorAll("[data-v]").forEach((t) =>
-    t.addEventListener("click", () =>
-      sheet(`<video src="/media/promo/${t.dataset.v}.mp4" controls autoplay playsinline controlslist="nodownload"></video>
-             <a class="btn gold block mt" href="#/order" data-close>📚 Kitobni buyurtma qilish</a>`)
-    )
+    t.addEventListener("click", () => {
+      const { el: sh } = sheet(`<video src="/media/promo/${t.dataset.v}.mp4" controls autoplay playsinline controlslist="nodownload"></video>
+             <a class="btn gold block mt" href="#/order" data-close>📚 Kitobni buyurtma qilish</a>`);
+      enlargeButton(sh.querySelector("video"));
+    })
   );
   el.querySelectorAll("[data-page]").forEach((img) =>
     img.addEventListener("click", () => sheet(`<img src="${img.src}" alt="" style="border-radius:8px"><button class="btn ghost block mt" data-close>Yopish</button>`))

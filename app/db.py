@@ -27,7 +27,10 @@ async def init_db() -> None:
 
 
 # Eski bazaga keyin qo'shilgan ustunlar (create_all mavjud jadvalni o'zgartirmaydi)
-NEW_COLUMNS = {"chapters": {"published": "BOOLEAN NOT NULL DEFAULT 0"}}
+NEW_COLUMNS = {
+    "chapters": {"published": "BOOLEAN NOT NULL DEFAULT 0"},
+    "videos": {"optimized": "BOOLEAN NOT NULL DEFAULT 0"},
+}
 
 
 def _add_missing_columns(conn) -> None:

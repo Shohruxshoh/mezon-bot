@@ -36,6 +36,9 @@ let cleanup = null;
 let booted = false;
 
 function back() {
+  if (window.APP.overlay) return window.APP.overlay();   // katta ekrandagi video
+  const modal = document.querySelector(".modal");
+  if (modal) return modal.click();                      // ochiq pastki oyna (video, rasm)
   const path = location.hash.replace(/^#\/?/, "").split("?")[0];
   if (!path) return tg?.close();                       // bosh sahifa: ilovani yopamiz
   if (history.state?.mezon && !history.state.root) history.back();  // ilova ichidagi oldingi sahifa

@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     # Pullik video (obuna). Hozircha o'chiq: videolar cheklovsiz bepul, obuna hech qayerda ko'rinmaydi.
     # Yoqish uchun .env ga SUBSCRIPTIONS=1 yozing.
     subscriptions: bool = False
+    ffmpeg_bin: str = "ffmpeg"  # videolarni siqish uchun (Docker image ichida bor)
 
     @field_validator("admin_ids", mode="before")
     @classmethod

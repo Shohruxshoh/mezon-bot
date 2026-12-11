@@ -51,6 +51,7 @@ class Video(Base):
     path: Mapped[str] = mapped_column(String(300))  # media_dir ga nisbatan
     title: Mapped[str | None] = mapped_column(String(200))
     size: Mapped[int] = mapped_column(BigInteger, default=0)
+    optimized: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # 720p + faststart
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 

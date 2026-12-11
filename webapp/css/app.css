@@ -239,6 +239,12 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--b
 .sheet { width: 100%; max-width: 560px; background: var(--paper); border-radius: 22px 22px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); max-height: 92vh; overflow-y: auto; animation: up .2s ease-out; }
 .sheet .grab { width: 40px; height: 5px; border-radius: 99px; background: rgba(31, 78, 140, .2); margin: -6px auto 12px; }
 .sheet video { width: 100%; border-radius: 14px; background: #000; max-height: 70vh; }
+/* Katta ekran (video.js → enlarge) */
+.vfull { position: fixed; inset: 0; z-index: 80; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.vfull video { flex: none; max-height: none; border-radius: 0; object-fit: contain; background: #000; }
+.vfull.rot video { transform: rotate(90deg); }
+.vf-btns { position: absolute; z-index: 2; right: 12px; top: calc(12px + env(safe-area-inset-top) + var(--tg-content-safe-area-inset-top, 0px) + var(--tg-safe-area-inset-top, 0px)); display: flex; gap: 10px; }
+.vf-btns button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .22); color: #fff; font-size: 20px; cursor: pointer; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { transform: translateY(40px); opacity: .4; } }
 
