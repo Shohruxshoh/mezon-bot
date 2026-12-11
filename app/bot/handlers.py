@@ -39,9 +39,11 @@ class OrderForm(StatesGroup):
 
 
 def main_menu() -> ReplyKeyboardMarkup:
+    # Pastki klaviaturadan ochilgan Mini App'ga Telegram foydalanuvchi ma'lumotini (initData) bermaydi,
+    # shuning uchun bu oddiy tugma: bosilganda bot inline "Ilovani ochish" tugmasini yuboradi.
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text=BTN_APP, web_app=WebAppInfo(url=webapp_url()))],
+            [KeyboardButton(text=BTN_APP)],
             [KeyboardButton(text=BTN_ORDER), KeyboardButton(text=BTN_CONTACT)],
         ],
         resize_keyboard=True,
@@ -199,6 +201,11 @@ async def admin(m: Message):
         await m.answer("Admin panel", reply_markup=app_kb("⚙️ Admin panel", "admin"))
     else:
         await m.answer("Admin panel faqat bot bilan shaxsiy chatda ochiladi.")
+
+
+@router.message(F.text == BTN_APP)
+async def open_app(m: Message):
+    await m.answer("Ilovani ochish uchun bosing 👇", reply_markup=app_kb())
 
 
 @router.message(F.text == BTN_CONTACT)

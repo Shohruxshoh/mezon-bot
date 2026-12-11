@@ -117,7 +117,14 @@ async function boot() {
   try {
     await loadMe();
   } catch (e) {
-    el.innerHTML = errorBox(e.status === 401 ? "Ilovani Telegram'dagi MEZON boti orqali oching" : e, e.status !== 401);
+    let msg = e;
+    if (e.status === 401) {
+      // pastki klaviatura tugmasidan ochilganda Telegram initData bermaydi
+      msg = tg && !tg.initData
+        ? "Bu tugma eskirgan. Botga /start yozing yoki chap pastdagi MEZON tugmasi orqali oching"
+        : tg ? e.message : "Ilovani Telegram'dagi MEZON boti orqali oching";
+    }
+    el.innerHTML = errorBox(msg, e.status !== 401);
     return;
   }
   window.addEventListener("hashchange", route);
