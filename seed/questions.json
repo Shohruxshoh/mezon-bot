@@ -1,0 +1,1727 @@
+[
+ {
+  "num": 1,
+  "title": "Natural sonlar va ular ustida amallar",
+  "start": 8,
+  "end": 23,
+  "test_page": 19,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch01_q01.png",
+    "answer": "b",
+    "page": 19
+   },
+   {
+    "num": 2,
+    "image": "questions/ch01_q02.png",
+    "answer": "d",
+    "page": 19
+   },
+   {
+    "num": 3,
+    "image": "questions/ch01_q03.png",
+    "answer": "c",
+    "page": 19
+   },
+   {
+    "num": 4,
+    "image": "questions/ch01_q04.png",
+    "answer": "c",
+    "page": 19
+   },
+   {
+    "num": 5,
+    "image": "questions/ch01_q05.png",
+    "answer": "a",
+    "page": 19
+   },
+   {
+    "num": 6,
+    "image": "questions/ch01_q06.png",
+    "answer": "b",
+    "page": 19
+   },
+   {
+    "num": 7,
+    "image": "questions/ch01_q07.png",
+    "answer": "a",
+    "page": 20
+   },
+   {
+    "num": 8,
+    "image": "questions/ch01_q08.png",
+    "answer": "d",
+    "page": 20
+   },
+   {
+    "num": 9,
+    "image": "questions/ch01_q09.png",
+    "answer": "b",
+    "page": 20
+   },
+   {
+    "num": 10,
+    "image": "questions/ch01_q10.png",
+    "answer": "a",
+    "page": 20
+   }
+  ]
+ },
+ {
+  "num": 2,
+  "title": "Hisoblash amallariga doir misol va masalalar",
+  "start": 24,
+  "end": 41,
+  "test_page": 37,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch02_q01.png",
+    "answer": "d",
+    "page": 37
+   },
+   {
+    "num": 2,
+    "image": "questions/ch02_q02.png",
+    "answer": "c",
+    "page": 37
+   },
+   {
+    "num": 3,
+    "image": "questions/ch02_q03.png",
+    "answer": "a",
+    "page": 37
+   },
+   {
+    "num": 4,
+    "image": "questions/ch02_q04.png",
+    "answer": "c",
+    "page": 37
+   },
+   {
+    "num": 5,
+    "image": "questions/ch02_q05.png",
+    "answer": "b",
+    "page": 37
+   },
+   {
+    "num": 6,
+    "image": "questions/ch02_q06.png",
+    "answer": "b",
+    "page": 37
+   },
+   {
+    "num": 7,
+    "image": "questions/ch02_q07.png",
+    "answer": "d",
+    "page": 38
+   },
+   {
+    "num": 8,
+    "image": "questions/ch02_q08.png",
+    "answer": "d",
+    "page": 38
+   },
+   {
+    "num": 9,
+    "image": "questions/ch02_q09.png",
+    "answer": "a",
+    "page": 38
+   },
+   {
+    "num": 10,
+    "image": "questions/ch02_q10.png",
+    "answer": "b",
+    "page": 38
+   }
+  ]
+ },
+ {
+  "num": 3,
+  "title": "Taqqoslashlar",
+  "start": 42,
+  "end": 57,
+  "test_page": 53,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch03_q01.png",
+    "answer": "b",
+    "page": 53
+   },
+   {
+    "num": 2,
+    "image": "questions/ch03_q02.png",
+    "answer": "c",
+    "page": 53
+   },
+   {
+    "num": 3,
+    "image": "questions/ch03_q03.png",
+    "answer": "a",
+    "page": 53
+   },
+   {
+    "num": 4,
+    "image": "questions/ch03_q04.png",
+    "answer": "d",
+    "page": 53
+   },
+   {
+    "num": 5,
+    "image": "questions/ch03_q05.png",
+    "answer": "b",
+    "page": 53
+   },
+   {
+    "num": 6,
+    "image": "questions/ch03_q06.png",
+    "answer": "c",
+    "page": 53
+   },
+   {
+    "num": 7,
+    "image": "questions/ch03_q07.png",
+    "answer": "c",
+    "page": 54
+   },
+   {
+    "num": 8,
+    "image": "questions/ch03_q08.png",
+    "answer": "d",
+    "page": 54
+   },
+   {
+    "num": 9,
+    "image": "questions/ch03_q09.png",
+    "answer": "b",
+    "page": 54
+   },
+   {
+    "num": 10,
+    "image": "questions/ch03_q10.png",
+    "answer": "a",
+    "page": 54
+   }
+  ]
+ },
+ {
+  "num": 4,
+  "title": "Qoldiqli boʻlish",
+  "start": 58,
+  "end": 73,
+  "test_page": 69,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch04_q01.png",
+    "answer": "c",
+    "page": 69
+   },
+   {
+    "num": 2,
+    "image": "questions/ch04_q02.png",
+    "answer": "d",
+    "page": 69
+   },
+   {
+    "num": 3,
+    "image": "questions/ch04_q03.png",
+    "answer": "b",
+    "page": 69
+   },
+   {
+    "num": 4,
+    "image": "questions/ch04_q04.png",
+    "answer": "c",
+    "page": 69
+   },
+   {
+    "num": 5,
+    "image": "questions/ch04_q05.png",
+    "answer": "d",
+    "page": 69
+   },
+   {
+    "num": 6,
+    "image": "questions/ch04_q06.png",
+    "answer": "b",
+    "page": 69
+   },
+   {
+    "num": 7,
+    "image": "questions/ch04_q07.png",
+    "answer": "a",
+    "page": 70
+   },
+   {
+    "num": 8,
+    "image": "questions/ch04_q08.png",
+    "answer": "c",
+    "page": 70
+   },
+   {
+    "num": 9,
+    "image": "questions/ch04_q09.png",
+    "answer": "d",
+    "page": 70
+   },
+   {
+    "num": 10,
+    "image": "questions/ch04_q10.png",
+    "answer": "b",
+    "page": 70
+   }
+  ]
+ },
+ {
+  "num": 5,
+  "title": "Oddiy kasrlar",
+  "start": 74,
+  "end": 89,
+  "test_page": 85,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch05_q01.png",
+    "answer": "c",
+    "page": 85
+   },
+   {
+    "num": 2,
+    "image": "questions/ch05_q02.png",
+    "answer": "b",
+    "page": 85
+   },
+   {
+    "num": 3,
+    "image": "questions/ch05_q03.png",
+    "answer": "a",
+    "page": 85
+   },
+   {
+    "num": 4,
+    "image": "questions/ch05_q04.png",
+    "answer": "c",
+    "page": 85
+   },
+   {
+    "num": 5,
+    "image": "questions/ch05_q05.png",
+    "answer": "a",
+    "page": 85
+   },
+   {
+    "num": 6,
+    "image": "questions/ch05_q06.png",
+    "answer": "b",
+    "page": 85
+   },
+   {
+    "num": 7,
+    "image": "questions/ch05_q07.png",
+    "answer": "a",
+    "page": 86
+   },
+   {
+    "num": 8,
+    "image": "questions/ch05_q08.png",
+    "answer": "d",
+    "page": 86
+   },
+   {
+    "num": 9,
+    "image": "questions/ch05_q09.png",
+    "answer": "d",
+    "page": 86
+   },
+   {
+    "num": 10,
+    "image": "questions/ch05_q10.png",
+    "answer": "b",
+    "page": 86
+   }
+  ]
+ },
+ {
+  "num": 6,
+  "title": "Aralash kasrlar",
+  "start": 90,
+  "end": 105,
+  "test_page": 101,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch06_q01.png",
+    "answer": "a",
+    "page": 101
+   },
+   {
+    "num": 2,
+    "image": "questions/ch06_q02.png",
+    "answer": "b",
+    "page": 101
+   },
+   {
+    "num": 3,
+    "image": "questions/ch06_q03.png",
+    "answer": "c",
+    "page": 101
+   },
+   {
+    "num": 4,
+    "image": "questions/ch06_q04.png",
+    "answer": "d",
+    "page": 101
+   },
+   {
+    "num": 5,
+    "image": "questions/ch06_q05.png",
+    "answer": "b",
+    "page": 101
+   },
+   {
+    "num": 6,
+    "image": "questions/ch06_q06.png",
+    "answer": "c",
+    "page": 101
+   },
+   {
+    "num": 7,
+    "image": "questions/ch06_q07.png",
+    "answer": "a",
+    "page": 102
+   },
+   {
+    "num": 8,
+    "image": "questions/ch06_q08.png",
+    "answer": "d",
+    "page": 102
+   },
+   {
+    "num": 9,
+    "image": "questions/ch06_q09.png",
+    "answer": "a",
+    "page": 102
+   },
+   {
+    "num": 10,
+    "image": "questions/ch06_q10.png",
+    "answer": "b",
+    "page": 102
+   }
+  ]
+ },
+ {
+  "num": 7,
+  "title": "Oʻnli kasrlar",
+  "start": 106,
+  "end": 121,
+  "test_page": 117,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch07_q01.png",
+    "answer": "a",
+    "page": 117
+   },
+   {
+    "num": 2,
+    "image": "questions/ch07_q02.png",
+    "answer": "b",
+    "page": 117
+   },
+   {
+    "num": 3,
+    "image": "questions/ch07_q03.png",
+    "answer": "c",
+    "page": 117
+   },
+   {
+    "num": 4,
+    "image": "questions/ch07_q04.png",
+    "answer": "d",
+    "page": 117
+   },
+   {
+    "num": 5,
+    "image": "questions/ch07_q05.png",
+    "answer": "a",
+    "page": 117
+   },
+   {
+    "num": 6,
+    "image": "questions/ch07_q06.png",
+    "answer": "b",
+    "page": 117
+   },
+   {
+    "num": 7,
+    "image": "questions/ch07_q07.png",
+    "answer": "c",
+    "page": 118
+   },
+   {
+    "num": 8,
+    "image": "questions/ch07_q08.png",
+    "answer": "a",
+    "page": 118
+   },
+   {
+    "num": 9,
+    "image": "questions/ch07_q09.png",
+    "answer": "d",
+    "page": 118
+   },
+   {
+    "num": 10,
+    "image": "questions/ch07_q10.png",
+    "answer": "b",
+    "page": 118
+   }
+  ]
+ },
+ {
+  "num": 8,
+  "title": "Sonning qismi",
+  "start": 122,
+  "end": 137,
+  "test_page": 133,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch08_q01.png",
+    "answer": "a",
+    "page": 133
+   },
+   {
+    "num": 2,
+    "image": "questions/ch08_q02.png",
+    "answer": "b",
+    "page": 133
+   },
+   {
+    "num": 3,
+    "image": "questions/ch08_q03.png",
+    "answer": "c",
+    "page": 133
+   },
+   {
+    "num": 4,
+    "image": "questions/ch08_q04.png",
+    "answer": "d",
+    "page": 133
+   },
+   {
+    "num": 5,
+    "image": "questions/ch08_q05.png",
+    "answer": "a",
+    "page": 133
+   },
+   {
+    "num": 6,
+    "image": "questions/ch08_q06.png",
+    "answer": "b",
+    "page": 133
+   },
+   {
+    "num": 7,
+    "image": "questions/ch08_q07.png",
+    "answer": "b",
+    "page": 134
+   },
+   {
+    "num": 8,
+    "image": "questions/ch08_q08.png",
+    "answer": "a",
+    "page": 134
+   },
+   {
+    "num": 9,
+    "image": "questions/ch08_q09.png",
+    "answer": "c",
+    "page": 134
+   },
+   {
+    "num": 10,
+    "image": "questions/ch08_q10.png",
+    "answer": "d",
+    "page": 134
+   }
+  ]
+ },
+ {
+  "num": 9,
+  "title": "Ketma-ketliklar",
+  "start": 138,
+  "end": 153,
+  "test_page": 149,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch09_q01.png",
+    "answer": "b",
+    "page": 149
+   },
+   {
+    "num": 2,
+    "image": "questions/ch09_q02.png",
+    "answer": "c",
+    "page": 149
+   },
+   {
+    "num": 3,
+    "image": "questions/ch09_q03.png",
+    "answer": "b",
+    "page": 149
+   },
+   {
+    "num": 4,
+    "image": "questions/ch09_q04.png",
+    "answer": "d",
+    "page": 149
+   },
+   {
+    "num": 5,
+    "image": "questions/ch09_q05.png",
+    "answer": "a",
+    "page": 149
+   },
+   {
+    "num": 6,
+    "image": "questions/ch09_q06.png",
+    "answer": "c",
+    "page": 149
+   },
+   {
+    "num": 7,
+    "image": "questions/ch09_q07.png",
+    "answer": "a",
+    "page": 150
+   },
+   {
+    "num": 8,
+    "image": "questions/ch09_q08.png",
+    "answer": "d",
+    "page": 150
+   },
+   {
+    "num": 9,
+    "image": "questions/ch09_q09.png",
+    "answer": "b",
+    "page": 150
+   },
+   {
+    "num": 10,
+    "image": "questions/ch09_q10.png",
+    "answer": "c",
+    "page": 150
+   }
+  ]
+ },
+ {
+  "num": 10,
+  "title": "Tenglamalar",
+  "start": 154,
+  "end": 169,
+  "test_page": 165,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch10_q01.png",
+    "answer": "c",
+    "page": 165
+   },
+   {
+    "num": 2,
+    "image": "questions/ch10_q02.png",
+    "answer": "a",
+    "page": 165
+   },
+   {
+    "num": 3,
+    "image": "questions/ch10_q03.png",
+    "answer": "d",
+    "page": 165
+   },
+   {
+    "num": 4,
+    "image": "questions/ch10_q04.png",
+    "answer": "b",
+    "page": 165
+   },
+   {
+    "num": 5,
+    "image": "questions/ch10_q05.png",
+    "answer": "b",
+    "page": 165
+   },
+   {
+    "num": 6,
+    "image": "questions/ch10_q06.png",
+    "answer": "d",
+    "page": 165
+   },
+   {
+    "num": 7,
+    "image": "questions/ch10_q07.png",
+    "answer": "a",
+    "page": 166
+   },
+   {
+    "num": 8,
+    "image": "questions/ch10_q08.png",
+    "answer": "c",
+    "page": 166
+   },
+   {
+    "num": 9,
+    "image": "questions/ch10_q09.png",
+    "answer": "d",
+    "page": 166
+   },
+   {
+    "num": 10,
+    "image": "questions/ch10_q10.png",
+    "answer": "a",
+    "page": 166
+   }
+  ]
+ },
+ {
+  "num": 11,
+  "title": "Sonlarni yaxlitlash",
+  "start": 170,
+  "end": 185,
+  "test_page": 181,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch11_q01.png",
+    "answer": "c",
+    "page": 181
+   },
+   {
+    "num": 2,
+    "image": "questions/ch11_q02.png",
+    "answer": "a",
+    "page": 181
+   },
+   {
+    "num": 3,
+    "image": "questions/ch11_q03.png",
+    "answer": "d",
+    "page": 181
+   },
+   {
+    "num": 4,
+    "image": "questions/ch11_q04.png",
+    "answer": "b",
+    "page": 181
+   },
+   {
+    "num": 5,
+    "image": "questions/ch11_q05.png",
+    "answer": "a",
+    "page": 181
+   },
+   {
+    "num": 6,
+    "image": "questions/ch11_q06.png",
+    "answer": "c",
+    "page": 181
+   },
+   {
+    "num": 7,
+    "image": "questions/ch11_q07.png",
+    "answer": "d",
+    "page": 182
+   },
+   {
+    "num": 8,
+    "image": "questions/ch11_q08.png",
+    "answer": "c",
+    "page": 182
+   },
+   {
+    "num": 9,
+    "image": "questions/ch11_q09.png",
+    "answer": "b",
+    "page": 182
+   },
+   {
+    "num": 10,
+    "image": "questions/ch11_q10.png",
+    "answer": "a",
+    "page": 182
+   }
+  ]
+ },
+ {
+  "num": 12,
+  "title": "Kattaliklar va ularning oʻlchov birliklari",
+  "start": 186,
+  "end": 201,
+  "test_page": 197,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch12_q01.png",
+    "answer": "b",
+    "page": 197
+   },
+   {
+    "num": 2,
+    "image": "questions/ch12_q02.png",
+    "answer": "a",
+    "page": 197
+   },
+   {
+    "num": 3,
+    "image": "questions/ch12_q03.png",
+    "answer": "c",
+    "page": 197
+   },
+   {
+    "num": 4,
+    "image": "questions/ch12_q04.png",
+    "answer": "b",
+    "page": 197
+   },
+   {
+    "num": 5,
+    "image": "questions/ch12_q05.png",
+    "answer": "a",
+    "page": 197
+   },
+   {
+    "num": 6,
+    "image": "questions/ch12_q06.png",
+    "answer": "d",
+    "page": 197
+   },
+   {
+    "num": 7,
+    "image": "questions/ch12_q07.png",
+    "answer": "c",
+    "page": 198
+   },
+   {
+    "num": 8,
+    "image": "questions/ch12_q08.png",
+    "answer": "d",
+    "page": 198
+   },
+   {
+    "num": 9,
+    "image": "questions/ch12_q09.png",
+    "answer": "b",
+    "page": 198
+   },
+   {
+    "num": 10,
+    "image": "questions/ch12_q10.png",
+    "answer": "c",
+    "page": 198
+   }
+  ]
+ },
+ {
+  "num": 13,
+  "title": "Foizlar va foizga doir masalalar",
+  "start": 202,
+  "end": 217,
+  "test_page": 213,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch13_q01.png",
+    "answer": "b",
+    "page": 213
+   },
+   {
+    "num": 2,
+    "image": "questions/ch13_q02.png",
+    "answer": "c",
+    "page": 213
+   },
+   {
+    "num": 3,
+    "image": "questions/ch13_q03.png",
+    "answer": "a",
+    "page": 213
+   },
+   {
+    "num": 4,
+    "image": "questions/ch13_q04.png",
+    "answer": "d",
+    "page": 213
+   },
+   {
+    "num": 5,
+    "image": "questions/ch13_q05.png",
+    "answer": "b",
+    "page": 213
+   },
+   {
+    "num": 6,
+    "image": "questions/ch13_q06.png",
+    "answer": "a",
+    "page": 213
+   },
+   {
+    "num": 7,
+    "image": "questions/ch13_q07.png",
+    "answer": "d",
+    "page": 214
+   },
+   {
+    "num": 8,
+    "image": "questions/ch13_q08.png",
+    "answer": "c",
+    "page": 214
+   },
+   {
+    "num": 9,
+    "image": "questions/ch13_q09.png",
+    "answer": "b",
+    "page": 214
+   },
+   {
+    "num": 10,
+    "image": "questions/ch13_q10.png",
+    "answer": "c",
+    "page": 214
+   }
+  ]
+ },
+ {
+  "num": 14,
+  "title": "Sonli va harfli ifodalar",
+  "start": 218,
+  "end": 233,
+  "test_page": 229,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch14_q01.png",
+    "answer": "b",
+    "page": 229
+   },
+   {
+    "num": 2,
+    "image": "questions/ch14_q02.png",
+    "answer": "c",
+    "page": 229
+   },
+   {
+    "num": 3,
+    "image": "questions/ch14_q03.png",
+    "answer": "d",
+    "page": 229
+   },
+   {
+    "num": 4,
+    "image": "questions/ch14_q04.png",
+    "answer": "a",
+    "page": 229
+   },
+   {
+    "num": 5,
+    "image": "questions/ch14_q05.png",
+    "answer": "c",
+    "page": 229
+   },
+   {
+    "num": 6,
+    "image": "questions/ch14_q06.png",
+    "answer": "b",
+    "page": 229
+   },
+   {
+    "num": 7,
+    "image": "questions/ch14_q07.png",
+    "answer": "d",
+    "page": 230
+   },
+   {
+    "num": 8,
+    "image": "questions/ch14_q08.png",
+    "answer": "a",
+    "page": 230
+   },
+   {
+    "num": 9,
+    "image": "questions/ch14_q09.png",
+    "answer": "c",
+    "page": 230
+   },
+   {
+    "num": 10,
+    "image": "questions/ch14_q10.png",
+    "answer": "b",
+    "page": 230
+   }
+  ]
+ },
+ {
+  "num": 15,
+  "title": "Harakatga doir masalalar",
+  "start": 234,
+  "end": 249,
+  "test_page": 245,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch15_q01.png",
+    "answer": "a",
+    "page": 245
+   },
+   {
+    "num": 2,
+    "image": "questions/ch15_q02.png",
+    "answer": "c",
+    "page": 245
+   },
+   {
+    "num": 3,
+    "image": "questions/ch15_q03.png",
+    "answer": "d",
+    "page": 245
+   },
+   {
+    "num": 4,
+    "image": "questions/ch15_q04.png",
+    "answer": "b",
+    "page": 245
+   },
+   {
+    "num": 5,
+    "image": "questions/ch15_q05.png",
+    "answer": "c",
+    "page": 245
+   },
+   {
+    "num": 6,
+    "image": "questions/ch15_q06.png",
+    "answer": "a",
+    "page": 245
+   },
+   {
+    "num": 7,
+    "image": "questions/ch15_q07.png",
+    "answer": "d",
+    "page": 246
+   },
+   {
+    "num": 8,
+    "image": "questions/ch15_q08.png",
+    "answer": "b",
+    "page": 246
+   },
+   {
+    "num": 9,
+    "image": "questions/ch15_q09.png",
+    "answer": "c",
+    "page": 246
+   },
+   {
+    "num": 10,
+    "image": "questions/ch15_q10.png",
+    "answer": "d",
+    "page": 246
+   }
+  ]
+ },
+ {
+  "num": 16,
+  "title": "Statistika, ehtimollik va kombinatorika elementlari",
+  "start": 250,
+  "end": 265,
+  "test_page": 261,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch16_q01.png",
+    "answer": "c",
+    "page": 261
+   },
+   {
+    "num": 2,
+    "image": "questions/ch16_q02.png",
+    "answer": "a",
+    "page": 261
+   },
+   {
+    "num": 3,
+    "image": "questions/ch16_q03.png",
+    "answer": "b",
+    "page": 261
+   },
+   {
+    "num": 4,
+    "image": "questions/ch16_q04.png",
+    "answer": "d",
+    "page": 261
+   },
+   {
+    "num": 5,
+    "image": "questions/ch16_q05.png",
+    "answer": "a",
+    "page": 262
+   },
+   {
+    "num": 6,
+    "image": "questions/ch16_q06.png",
+    "answer": "c",
+    "page": 262
+   },
+   {
+    "num": 7,
+    "image": "questions/ch16_q07.png",
+    "answer": "d",
+    "page": 262
+   },
+   {
+    "num": 8,
+    "image": "questions/ch16_q08.png",
+    "answer": "b",
+    "page": 262
+   },
+   {
+    "num": 9,
+    "image": "questions/ch16_q09.png",
+    "answer": "a",
+    "page": 262
+   },
+   {
+    "num": 10,
+    "image": "questions/ch16_q10.png",
+    "answer": "c",
+    "page": 262
+   }
+  ]
+ },
+ {
+  "num": 17,
+  "title": "Toʻgʻri chiziq, nur va kesma",
+  "start": 266,
+  "end": 281,
+  "test_page": 277,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch17_q01.png",
+    "answer": "b",
+    "page": 277
+   },
+   {
+    "num": 2,
+    "image": "questions/ch17_q02.png",
+    "answer": "d",
+    "page": 277
+   },
+   {
+    "num": 3,
+    "image": "questions/ch17_q03.png",
+    "answer": "a",
+    "page": 277
+   },
+   {
+    "num": 4,
+    "image": "questions/ch17_q04.png",
+    "answer": "c",
+    "page": 277
+   },
+   {
+    "num": 5,
+    "image": "questions/ch17_q05.png",
+    "answer": "a",
+    "page": 277
+   },
+   {
+    "num": 6,
+    "image": "questions/ch17_q06.png",
+    "answer": "b",
+    "page": 278
+   },
+   {
+    "num": 7,
+    "image": "questions/ch17_q07.png",
+    "answer": "d",
+    "page": 278
+   },
+   {
+    "num": 8,
+    "image": "questions/ch17_q08.png",
+    "answer": "c",
+    "page": 278
+   },
+   {
+    "num": 9,
+    "image": "questions/ch17_q09.png",
+    "answer": "b",
+    "page": 278
+   },
+   {
+    "num": 10,
+    "image": "questions/ch17_q10.png",
+    "answer": "a",
+    "page": 278
+   }
+  ]
+ },
+ {
+  "num": 18,
+  "title": "Toʻrtburchaklar va kvadrat: burchaklar, perimetr va yuza",
+  "start": 282,
+  "end": 297,
+  "test_page": 293,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch18_q01.png",
+    "answer": "c",
+    "page": 293
+   },
+   {
+    "num": 2,
+    "image": "questions/ch18_q02.png",
+    "answer": "a",
+    "page": 293
+   },
+   {
+    "num": 3,
+    "image": "questions/ch18_q03.png",
+    "answer": "b",
+    "page": 293
+   },
+   {
+    "num": 4,
+    "image": "questions/ch18_q04.png",
+    "answer": "d",
+    "page": 293
+   },
+   {
+    "num": 5,
+    "image": "questions/ch18_q05.png",
+    "answer": "a",
+    "page": 293
+   },
+   {
+    "num": 6,
+    "image": "questions/ch18_q06.png",
+    "answer": "c",
+    "page": 294
+   },
+   {
+    "num": 7,
+    "image": "questions/ch18_q07.png",
+    "answer": "b",
+    "page": 294
+   },
+   {
+    "num": 8,
+    "image": "questions/ch18_q08.png",
+    "answer": "d",
+    "page": 294
+   },
+   {
+    "num": 9,
+    "image": "questions/ch18_q09.png",
+    "answer": "c",
+    "page": 294
+   },
+   {
+    "num": 10,
+    "image": "questions/ch18_q10.png",
+    "answer": "b",
+    "page": 294
+   }
+  ]
+ },
+ {
+  "num": 19,
+  "title": "Uchburchaklar: turlari, perimetri va yuzi",
+  "start": 298,
+  "end": 313,
+  "test_page": 309,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch19_q01.png",
+    "answer": "d",
+    "page": 309
+   },
+   {
+    "num": 2,
+    "image": "questions/ch19_q02.png",
+    "answer": "c",
+    "page": 309
+   },
+   {
+    "num": 3,
+    "image": "questions/ch19_q03.png",
+    "answer": "a",
+    "page": 309
+   },
+   {
+    "num": 4,
+    "image": "questions/ch19_q04.png",
+    "answer": "b",
+    "page": 309
+   },
+   {
+    "num": 5,
+    "image": "questions/ch19_q05.png",
+    "answer": "b",
+    "page": 309
+   },
+   {
+    "num": 6,
+    "image": "questions/ch19_q06.png",
+    "answer": "a",
+    "page": 310
+   },
+   {
+    "num": 7,
+    "image": "questions/ch19_q07.png",
+    "answer": "d",
+    "page": 310
+   },
+   {
+    "num": 8,
+    "image": "questions/ch19_q08.png",
+    "answer": "c",
+    "page": 310
+   },
+   {
+    "num": 9,
+    "image": "questions/ch19_q09.png",
+    "answer": "a",
+    "page": 310
+   },
+   {
+    "num": 10,
+    "image": "questions/ch19_q10.png",
+    "answer": "b",
+    "page": 310
+   }
+  ]
+ },
+ {
+  "num": 20,
+  "title": "Murakkab shakllar: yuza va perimetrga doir masalalar",
+  "start": 314,
+  "end": 331,
+  "test_page": 327,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch20_q01.png",
+    "answer": "a",
+    "page": 327
+   },
+   {
+    "num": 2,
+    "image": "questions/ch20_q02.png",
+    "answer": "c",
+    "page": 327
+   },
+   {
+    "num": 3,
+    "image": "questions/ch20_q03.png",
+    "answer": "d",
+    "page": 327
+   },
+   {
+    "num": 4,
+    "image": "questions/ch20_q04.png",
+    "answer": "b",
+    "page": 327
+   },
+   {
+    "num": 5,
+    "image": "questions/ch20_q05.png",
+    "answer": "d",
+    "page": 327
+   },
+   {
+    "num": 6,
+    "image": "questions/ch20_q06.png",
+    "answer": "b",
+    "page": 328
+   },
+   {
+    "num": 7,
+    "image": "questions/ch20_q07.png",
+    "answer": "c",
+    "page": 328
+   },
+   {
+    "num": 8,
+    "image": "questions/ch20_q08.png",
+    "answer": "a",
+    "page": 328
+   },
+   {
+    "num": 9,
+    "image": "questions/ch20_q09.png",
+    "answer": "d",
+    "page": 328
+   },
+   {
+    "num": 10,
+    "image": "questions/ch20_q10.png",
+    "answer": "c",
+    "page": 328
+   }
+  ]
+ },
+ {
+  "num": 21,
+  "title": "Toʻgʻri burchakli parallelepiped va kub",
+  "start": 332,
+  "end": 347,
+  "test_page": 343,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch21_q01.png",
+    "answer": "a",
+    "page": 343
+   },
+   {
+    "num": 2,
+    "image": "questions/ch21_q02.png",
+    "answer": "b",
+    "page": 343
+   },
+   {
+    "num": 3,
+    "image": "questions/ch21_q03.png",
+    "answer": "c",
+    "page": 343
+   },
+   {
+    "num": 4,
+    "image": "questions/ch21_q04.png",
+    "answer": "d",
+    "page": 343
+   },
+   {
+    "num": 5,
+    "image": "questions/ch21_q05.png",
+    "answer": "b",
+    "page": 343
+   },
+   {
+    "num": 6,
+    "image": "questions/ch21_q06.png",
+    "answer": "a",
+    "page": 344
+   },
+   {
+    "num": 7,
+    "image": "questions/ch21_q07.png",
+    "answer": "c",
+    "page": 344
+   },
+   {
+    "num": 8,
+    "image": "questions/ch21_q08.png",
+    "answer": "d",
+    "page": 344
+   },
+   {
+    "num": 9,
+    "image": "questions/ch21_q09.png",
+    "answer": "a",
+    "page": 344
+   },
+   {
+    "num": 10,
+    "image": "questions/ch21_q10.png",
+    "answer": "b",
+    "page": 344
+   }
+  ]
+ },
+ {
+  "num": 22,
+  "title": "Koordinata nuri va koordinata burchagi",
+  "start": 348,
+  "end": 363,
+  "test_page": 359,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch22_q01.png",
+    "answer": "c",
+    "page": 359
+   },
+   {
+    "num": 2,
+    "image": "questions/ch22_q02.png",
+    "answer": "a",
+    "page": 359
+   },
+   {
+    "num": 3,
+    "image": "questions/ch22_q03.png",
+    "answer": "d",
+    "page": 359
+   },
+   {
+    "num": 4,
+    "image": "questions/ch22_q04.png",
+    "answer": "b",
+    "page": 359
+   },
+   {
+    "num": 5,
+    "image": "questions/ch22_q05.png",
+    "answer": "a",
+    "page": 359
+   },
+   {
+    "num": 6,
+    "image": "questions/ch22_q06.png",
+    "answer": "c",
+    "page": 359
+   },
+   {
+    "num": 7,
+    "image": "questions/ch22_q07.png",
+    "answer": "b",
+    "page": 360
+   },
+   {
+    "num": 8,
+    "image": "questions/ch22_q08.png",
+    "answer": "d",
+    "page": 360
+   },
+   {
+    "num": 9,
+    "image": "questions/ch22_q09.png",
+    "answer": "c",
+    "page": 360
+   },
+   {
+    "num": 10,
+    "image": "questions/ch22_q10.png",
+    "answer": "a",
+    "page": 360
+   }
+  ]
+ },
+ {
+  "num": 23,
+  "title": "Diagrammalar va grafiklar",
+  "start": 364,
+  "end": 379,
+  "test_page": 375,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch23_q01.png",
+    "answer": "b",
+    "page": 375
+   },
+   {
+    "num": 2,
+    "image": "questions/ch23_q02.png",
+    "answer": "a",
+    "page": 375
+   },
+   {
+    "num": 3,
+    "image": "questions/ch23_q03.png",
+    "answer": "b",
+    "page": 375
+   },
+   {
+    "num": 4,
+    "image": "questions/ch23_q04.png",
+    "answer": "c",
+    "page": 375
+   },
+   {
+    "num": 5,
+    "image": "questions/ch23_q05.png",
+    "answer": "d",
+    "page": 375
+   },
+   {
+    "num": 6,
+    "image": "questions/ch23_q06.png",
+    "answer": "c",
+    "page": 376
+   },
+   {
+    "num": 7,
+    "image": "questions/ch23_q07.png",
+    "answer": "b",
+    "page": 376
+   },
+   {
+    "num": 8,
+    "image": "questions/ch23_q08.png",
+    "answer": "a",
+    "page": 376
+   },
+   {
+    "num": 9,
+    "image": "questions/ch23_q09.png",
+    "answer": "d",
+    "page": 376
+   },
+   {
+    "num": 10,
+    "image": "questions/ch23_q10.png",
+    "answer": "a",
+    "page": 376
+   }
+  ]
+ },
+ {
+  "num": 24,
+  "title": "Ishga doir masalalar",
+  "start": 380,
+  "end": 395,
+  "test_page": 391,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch24_q01.png",
+    "answer": "b",
+    "page": 391
+   },
+   {
+    "num": 2,
+    "image": "questions/ch24_q02.png",
+    "answer": "c",
+    "page": 391
+   },
+   {
+    "num": 3,
+    "image": "questions/ch24_q03.png",
+    "answer": "d",
+    "page": 391
+   },
+   {
+    "num": 4,
+    "image": "questions/ch24_q04.png",
+    "answer": "a",
+    "page": 391
+   },
+   {
+    "num": 5,
+    "image": "questions/ch24_q05.png",
+    "answer": "c",
+    "page": 391
+   },
+   {
+    "num": 6,
+    "image": "questions/ch24_q06.png",
+    "answer": "b",
+    "page": 392
+   },
+   {
+    "num": 7,
+    "image": "questions/ch24_q07.png",
+    "answer": "d",
+    "page": 392
+   },
+   {
+    "num": 8,
+    "image": "questions/ch24_q08.png",
+    "answer": "a",
+    "page": 392
+   },
+   {
+    "num": 9,
+    "image": "questions/ch24_q09.png",
+    "answer": "b",
+    "page": 392
+   },
+   {
+    "num": 10,
+    "image": "questions/ch24_q10.png",
+    "answer": "d",
+    "page": 392
+   }
+  ]
+ },
+ {
+  "num": 25,
+  "title": "Oʻrta arifmetik, mediana, moda va kenglik",
+  "start": 396,
+  "end": 411,
+  "test_page": 407,
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/ch25_q01.png",
+    "answer": "c",
+    "page": 407
+   },
+   {
+    "num": 2,
+    "image": "questions/ch25_q02.png",
+    "answer": "a",
+    "page": 407
+   },
+   {
+    "num": 3,
+    "image": "questions/ch25_q03.png",
+    "answer": "d",
+    "page": 407
+   },
+   {
+    "num": 4,
+    "image": "questions/ch25_q04.png",
+    "answer": "b",
+    "page": 407
+   },
+   {
+    "num": 5,
+    "image": "questions/ch25_q05.png",
+    "answer": "c",
+    "page": 407
+   },
+   {
+    "num": 6,
+    "image": "questions/ch25_q06.png",
+    "answer": "b",
+    "page": 408
+   },
+   {
+    "num": 7,
+    "image": "questions/ch25_q07.png",
+    "answer": "d",
+    "page": 408
+   },
+   {
+    "num": 8,
+    "image": "questions/ch25_q08.png",
+    "answer": "b",
+    "page": 408
+   },
+   {
+    "num": 9,
+    "image": "questions/ch25_q09.png",
+    "answer": "a",
+    "page": 408
+   },
+   {
+    "num": 10,
+    "image": "questions/ch25_q10.png",
+    "answer": "c",
+    "page": 408
+   }
+  ]
+ }
+]

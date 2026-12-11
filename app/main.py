@@ -1,0 +1,86 @@
+import asyncio
+import contextlib
+import logging
+from contextlib import asynccontextmanager
+
+from aiogram.types import BotCommand, MenuButtonWebApp, WebAppInfo
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from .bot.core import bot, dp, info, webapp_url
+from .bot.handlers import router as bot_router
+from .config import ROOT, settings
+from .db import init_db
+from .routers import admin, olympiads, sales, tests, users, videos
+from .services import jobs
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+log = logging.getLogger("mezon")
+
+WEB = ROOT / "webapp"
+
+
+async def setup_bot() -> None:
+    me = await bot.get_me()
+    info["username"] = me.username
+    await bot.set_my_commands(
+        [
+            BotCommand(command="start", description="Boshlash"),
+            BotCommand(command="buyurtma", description="Kitob buyurtma qilish"),
+        ]
+    )
+    if webapp_url().startswith("https://"):
+        await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="MEZON", web_app=WebAppInfo(url=webapp_url())))
+    log.info("Bot: @%s", me.username)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if settings.bot_token and settings.secret_key == "change-me":
+        raise RuntimeError("SECRET_KEY ni .env faylida o'zgartiring (uzun tasodifiy satr)")
+    await init_db()
+    tasks = []
+    if bot and settings.run_bot:
+        dp.include_router(bot_router)
+        await setup_bot()
+        tasks.append(asyncio.create_task(dp.start_polling(bot, handle_signals=False)))
+    tasks.append(asyncio.create_task(jobs.loop()))
+    yield
+    for t in tasks:
+        t.cancel()
+    for t in tasks:
+        with contextlib.suppress(asyncio.CancelledError, Exception):
+            await t
+    if bot:
+        await bot.session.close()
+
+
+app = FastAPI(title="MEZON", lifespan=lifespan, docs_url=None, redoc_url=None)
+for r in (users.router, tests.router, videos.router, olympiads.router, sales.router, admin.router):
+    app.include_router(r)
+
+(settings.media_dir / "questions").mkdir(parents=True, exist_ok=True)
+(settings.media_dir / "promo").mkdir(parents=True, exist_ok=True)
+app.mount("/media/promo", StaticFiles(directory=settings.media_dir / "promo"), name="promo")
+app.mount("/media/questions", StaticFiles(directory=settings.media_dir / "questions"), name="questions")
+app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+
+@app.middleware("http")
+async def revalidate_static(request, call_next):
+    # yangilangan JS/CSS Telegram ichida darhol ko'rinsin (o'zgarmagan bo'lsa 304 qaytadi)
+    resp = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
+
+
+@app.get("/")
+async def index():
+    return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/health")
+async def health():
+    return {"ok": True}

@@ -1,0 +1,12 @@
+# Serverda 80/443 portlarni mavjud nginx egallagan, shuning uchun ilova faqat lokal portda ochiladi.
+# nginx sozlamasi: deploy/nginx-mezon.conf
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data      # baza (SQLite)
+      - ./media:/app/media    # savol rasmlari, videolar
+    ports:
+      - "127.0.0.1:8095:8000"

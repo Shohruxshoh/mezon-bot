@@ -1,0 +1,5 @@
+-r requirements.txt
+# Testlar va kitobdan savollarni chiqarish (faqat kompyuterda)
+pytest
+httpx2
+pymupdf==2.2
