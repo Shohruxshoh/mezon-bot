@@ -282,3 +282,46 @@ def test_follow_status(c, monkeypatch):
     assert "topilmadi" in c.get("/api/admin/follow-status", headers=ADMIN).json()["text"]
     role["v"] = "administrator"
     assert c.get("/api/admin/follow-status", headers=ADMIN).json()["ok"] is True
+
+
+def test_rating(c, monkeypatch):
+    from types import SimpleNamespace
+
+    from app.routers import tests as tests_mod
+
+    now = {"v": 1_000_000}
+    monkeypatch.setattr(tests_mod, "time", SimpleNamespace(time=lambda: now["v"]))
+    region = "Xorazm viloyati"
+    for uid in (5, 6, 7):
+        c.post(
+            "/api/me/register",
+            headers=H(uid),
+            json={"first_name": f"Ism{uid}", "last_name": "Fam", "phone": f"90 000 00 1{uid}", "region": region},
+        )
+    key = "bdccabadba"  # 1-bob javoblari
+
+    def solve(uid, seconds, wrong=0, token=None):
+        t = c.get("/api/chapters/1/test", headers=H(uid)).json()
+        assert "questions" in t, t
+        ans = {str(q["id"]): key[i] for i, q in enumerate(t["questions"])}
+        for q in t["questions"][:wrong]:
+            ans[str(q["id"])] = "x"
+        now["v"] += seconds
+        r = c.post("/api/chapters/1/submit", headers=H(uid), json={"answers": ans, "token": token or t["token"], "duration_sec": 1})
+        return r.json()
+
+    assert solve(5, 300)["duration_sec"] == 300  # vaqt serverda o'lchanadi, brauzerdagi 1 soniya emas
+    solve(6, 200)
+    solve(7, 50, wrong=1)
+    solve(5, 10)  # qayta yechish reytingni o'zgartirmaydi: birinchi urinish hisoblanadi
+    solve(6, 10, wrong=10)
+    solve(1, 5)  # admin reytingda ko'rinmaydi
+
+    r = c.get("/api/rating", headers=H(5), params={"region": region}).json()
+    top = [(x["name"], x["rank"], x["score"], x["duration_sec"]) for x in r["top"]]
+    assert top == [("Ism6 F.", 1, 10, 200), ("Ism5 F.", 2, 10, 300), ("Ism7 F.", 3, 9, 50)]
+    assert r["me"]["rank"] == 2 and r["total"] == 3
+    assert all(x["name"] != "Ism1 F." for x in c.get("/api/rating", headers=H(5)).json()["top"])
+
+    # soxta yoki yo'q token — eng ko'p vaqt
+    assert solve(7, 5, token="123.fake")["duration_sec"] == tests_mod.MAX_DURATION

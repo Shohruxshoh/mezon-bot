@@ -26,6 +26,11 @@ export async function renderList(el) {
       </div>
       <a class="btn ghost sm" href="#/videos">🎬 Videolar</a>
     </div>
+    <a class="card row mt" href="#/rating" style="padding:12px 14px;text-decoration:none;color:inherit">
+      <span class="medal">🏆</span>
+      <div class="grow"><b>Reyting</b><div class="small muted">Eng ko'p to'g'ri javob topganlar</div></div>
+      <span class="score-pill">›</span>
+    </a>
     <div class="mt">
       ${chapters
         .map(
@@ -49,6 +54,7 @@ export async function renderTake(el, [num]) {
   const key = `mezon_test_${num}`;
   const saved = JSON.parse(sessionStorage.getItem(key) || "null");
   const st = saved && saved.ids?.join() === qs.map((q) => q.id).join() ? saved : { ids: qs.map((q) => q.id), answers: {}, started: Date.now(), cur: 0 };
+  st.token ||= data.token; // test boshlangan vaqt (server imzolagan) — davom ettirganda ham birinchisi qoladi
   const save = () => sessionStorage.setItem(key, JSON.stringify(st));
   save();
   qs.forEach((q) => { new Image().src = q.image; });
@@ -95,7 +101,7 @@ export async function renderTake(el, [num]) {
     try {
       const r = await api(`/api/chapters/${num}/submit`, {
         method: "POST",
-        body: { answers: st.answers, duration_sec: Math.round((Date.now() - st.started) / 1000) },
+        body: { answers: st.answers, token: st.token },
       });
       sessionStorage.removeItem(key);
       sessionStorage.setItem(`mezon_result_${r.id}`, JSON.stringify(r));
@@ -265,3 +271,45 @@ export async function renderVideos(el) {
   });
 }
 
+
+// ---------- Umumiy reyting ----------
+
+export async function renderRating(el) {
+  const { user } = window.APP;
+  let region = "";
+  const medal = (k) => (k === 1 ? "🥇" : k === 2 ? "🥈" : k === 3 ? "🥉" : k);
+  const load = async () => {
+    const r = await api(`/api/rating${region ? `?region=${encodeURIComponent(region)}` : ""}`);
+    el.innerHTML = `
+      <h1 class="page-title">Reyting</h1>
+      <p class="sub">Ko'p to'g'ri javob topgan yuqorida, teng bo'lsa — tezroq yechgan. Har bobning birinchi urinishi hisoblanadi. ${r.total} ishtirokchi</p>
+      <div class="btns">
+        <button class="btn sm ${region ? "ghost" : "primary"}" data-region="">🇺🇿 Respublika</button>
+        <button class="btn sm ${region ? "primary" : "ghost"}" data-region="${esc(user.region)}">📍 ${esc(user.region.replace(" viloyati", ""))}</button>
+      </div>
+      ${
+        r.me
+          ? `<div class="card mt row"><span class="medal">${medal(r.me.rank)}</span><div class="grow"><b>Sizning o'rningiz: ${r.me.rank}</b><div class="small muted">${r.me.score} ta to'g'ri · ${r.me.chapters} bob · ${fmtDur(r.me.duration_sec)}</div></div></div>`
+          : `<div class="card mt small">Reytingga kirish uchun <a href="#/tests">testlarni yeching</a>.</div>`
+      }
+      <div class="card mt" style="padding:6px 10px">
+        ${
+          r.top.length
+            ? `<table class="lb">${r.top
+                .map(
+                  (x) => `<tr class="${x.user_id === user.id ? "me" : ""}">
+              <td class="rk">${x.rank <= 3 ? `<span class="medal">${medal(x.rank)}</span>` : x.rank}</td>
+              <td>${esc(x.name)}<div class="small muted">${esc((x.region || "").replace(" viloyati", ""))} · ${x.chapters} bob</div></td>
+              <td class="sc">${x.score} ta<div class="small muted" style="font-weight:500">${fmtDur(x.duration_sec)}</div></td></tr>`
+                )
+                .join("")}</table>`
+            : `<div class="empty">Hali hech kim test yechmagan</div>`
+        }
+      </div>`;
+  };
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-region]");
+    if (b) { region = b.dataset.region; load().catch((err) => toast(err.message, true)); }
+  });
+  await load();
+}

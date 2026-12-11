@@ -20,6 +20,7 @@ const routes = [
   [/^test\/(\d+)$/, tests.renderTake, null, true],
   [/^result\/(\d+)$/, tests.renderResult, "tests", true],
   [/^videos$/, tests.renderVideos, "tests", true],
+  [/^rating$/, tests.renderRating, "tests", true],
   [/^olympiads$/, olympiad.renderList, "olympiads", true],
   [/^olympiad\/(\d+)$/, olympiad.renderOne, "olympiads", true],
   [/^olympiad\/(\d+)\/take$/, olympiad.renderTake, null, true],
