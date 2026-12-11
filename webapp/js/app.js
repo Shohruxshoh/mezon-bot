@@ -32,12 +32,20 @@ const routes = [
 
 const el = document.getElementById("app");
 let cleanup = null;
+let booted = false;
+
+function back() {
+  const path = location.hash.replace(/^#\/?/, "").split("?")[0];
+  if (!path) return tg?.close();                       // bosh sahifa: ilovani yopamiz
+  if (history.state?.mezon && !history.state.root) history.back();  // ilova ichidagi oldingi sahifa
+  else go("", true);                                    // havola orqali ichki sahifadan ochilgan
+}
 
 window.APP = { user: null, video: null, config: null, refresh: loadMe, go };
 
 export function go(path, replace = false) {
   const h = "#/" + path.replace(/^#?\/?/, "");
-  if (replace) history.replaceState(null, "", h);
+  if (replace) history.replaceState(history.state, "", h);
   else location.hash = h;
   if (replace) route();
 }
@@ -60,10 +68,11 @@ async function route() {
   document.body.classList.toggle("no-tabs", tab === null || gated);
   document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
 
-  if (tg) {
-    if (path) tg.BackButton.show();
-    else tg.BackButton.hide();
-  }
+  // ilova ichidagi har bir qadam belgilanadi: birinchisi "root", qolganlari — orqaga qaytsa bo'ladigan
+  if (!history.state) history.replaceState({ mezon: true, root: !booted }, "", location.href);
+  booted = true;
+  // Orqaga tugmasi doim ko'rinadi: bosh sahifada u ilovani yopadi
+  tg?.BackButton.show();
 
   // har sahifa yangi konteynerda: eski sahifaning hodisa tinglovchilari qolib ketmaydi
   const page = document.createElement("div");
@@ -100,7 +109,7 @@ async function boot() {
       tg.setBackgroundColor("#fff8ea");
       tg.disableVerticalSwipes?.();
     } catch {}
-    tg.BackButton.onClick(() => (history.length > 1 ? history.back() : go("")));
+    tg.BackButton.onClick(back);
     // bot havolasi orqali ochilganda: t.me/bot?startapp=order
     const sp = tg.initDataUnsafe?.start_param;
     if (sp && !location.hash) location.hash = "#/" + sp.replace(/_/g, "/");

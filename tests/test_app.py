@@ -254,3 +254,31 @@ def test_follow_gate(c, monkeypatch):
     assert c.put("/api/admin/settings", headers=ADMIN, json={"require_follow": "x"}).status_code == 422
     c.put("/api/admin/settings", headers=ADMIN, json={"require_follow": "1"})
     membership._ok_until.clear()
+
+
+def test_follow_status(c, monkeypatch):
+    from types import SimpleNamespace
+
+    from app.services import membership
+
+    assert c.get("/api/admin/follow-status", headers=ADMIN).json()["ok"] is False  # bot yo'q
+    assert c.get("/api/admin/follow-status", headers=H(2)).status_code == 403
+
+    role = {"v": "member"}
+
+    class FakeBot:
+        async def me(self):
+            return SimpleNamespace(id=777)
+
+        async def get_chat_member(self, chat_id, user_id):
+            if role["v"] == "error":
+                raise RuntimeError("chat not found")
+            return SimpleNamespace(status=role["v"])
+
+    monkeypatch.setattr(membership, "bot", FakeBot())
+    r = c.get("/api/admin/follow-status", headers=ADMIN).json()
+    assert r["ok"] is False and "admin emas" in r["text"]
+    role["v"] = "error"
+    assert "topilmadi" in c.get("/api/admin/follow-status", headers=ADMIN).json()["text"]
+    role["v"] = "administrator"
+    assert c.get("/api/admin/follow-status", headers=ADMIN).json()["ok"] is True

@@ -398,15 +398,27 @@ async function settings(el) {
           <option value="1" ${s.require_follow === "1" ? "selected" : ""}>Ha — obuna bo'lmagan foydalana olmaydi</option>
           <option value="0" ${s.require_follow !== "1" ? "selected" : ""}>Yo'q</option>
         </select>
+        <small data-follow-status style="display:block;margin-top:6px;font-weight:600"></small>
         <small class="muted" style="display:block;margin-top:6px">Bot Telegram kanalga admin qilib qo'shilgan bo'lishi kerak. Instagram obunasini tekshirib bo'lmaydi, u faqat havola sifatida ko'rsatiladi.</small>
       </label>
       <button class="btn primary block">Saqlash</button>
     </form>`;
+  const status = el.querySelector("[data-follow-status]");
+  const loadStatus = async () => {
+    status.textContent = "Tekshirilmoqda…";
+    try {
+      const r = await api("/api/admin/follow-status");
+      status.textContent = (r.ok ? "✅ " : "⚠️ ") + r.text;
+      status.style.color = r.ok ? "#1d8a4a" : "#c0392b";
+    } catch (err) { status.textContent = err.message; }
+  };
+  loadStatus();
   el.querySelector("form").onsubmit = async (e) => {
     e.preventDefault();
     try {
       await api("/api/admin/settings", { method: "PUT", body: Object.fromEntries(new FormData(e.target)) });
       await window.APP.refresh();
+      loadStatus();
       toast("Saqlandi");
     } catch (err) { toast(err.message, true); }
   };

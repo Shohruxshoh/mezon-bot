@@ -27,7 +27,7 @@ from ..models import (
     VideoView,
     utcnow,
 )
-from ..services import jobs, notify
+from ..services import jobs, membership, notify
 from ..services.access import grant_subscription, month_key, require_subscriptions
 from ..services.sales import decide_payment
 from ..utils import esc, from_local, pretty_phone
@@ -446,6 +446,11 @@ async def olympiad_results(oid: int, s: AsyncSession = Depends(get_session)):
 
 
 # ---------- Sozlamalar va xabar tarqatish ----------
+
+@router.get("/follow-status")
+async def follow_status(s: AsyncSession = Depends(get_session)):
+    return await membership.diagnose(await get_settings(s))
+
 
 @router.get("/settings")
 async def get_cfg(s: AsyncSession = Depends(get_session)):

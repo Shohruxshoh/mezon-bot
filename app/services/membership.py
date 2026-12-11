@@ -62,5 +62,23 @@ async def check(tg_id: int, cfg: dict[str, str], fresh: bool = False) -> bool:
     return ok
 
 
+async def diagnose(cfg: dict[str, str]) -> dict:
+    """Admin uchun: majburiy obuna haqiqatda ishlayaptimi (bot kanalda adminmi)."""
+    info = links(cfg)
+    if not info["required"]:
+        return {"ok": True, "text": "Majburiy obuna o'chiq"}
+    if bot is None:
+        return {"ok": False, "text": "Bot tokeni yo'q (sinov rejimi) — tekshiruv ishlamaydi"}
+    ch = "@" + info["telegram"]
+    try:
+        me = await bot.me()
+        m = await bot.get_chat_member(ch, me.id)
+    except Exception as e:
+        return {"ok": False, "text": f"{ch} kanali topilmadi yoki bot unga qo'shilmagan ({e}). Obuna tekshirilmayapti!"}
+    if m.status not in ("administrator", "creator"):
+        return {"ok": False, "text": f"Bot {ch} kanalida admin emas. Obuna tekshirilmayapti!"}
+    return {"ok": True, "text": f"Ishlayapti: bot {ch} kanalida admin"}
+
+
 async def is_member(s: AsyncSession, tg_id: int, fresh: bool = False) -> bool:
     return await check(tg_id, await get_settings(s), fresh)

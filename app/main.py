@@ -11,9 +11,9 @@ from fastapi.staticfiles import StaticFiles
 from .bot.core import bot, dp, info, webapp_url
 from .bot.handlers import router as bot_router
 from .config import ROOT, settings
-from .db import init_db
+from .db import Session, get_settings, init_db
 from .routers import admin, olympiads, sales, tests, users, videos
-from .services import jobs
+from .services import jobs, membership
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("mezon")
@@ -33,6 +33,13 @@ async def setup_bot() -> None:
     if webapp_url().startswith("https://"):
         await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="MEZON", web_app=WebAppInfo(url=webapp_url())))
     log.info("Bot: @%s", me.username)
+    async with Session() as s:
+        st = await membership.diagnose(await get_settings(s))
+    if not st["ok"]:
+        log.error("Majburiy obuna: %s", st["text"])
+        for uid in settings.admin_ids:
+            with contextlib.suppress(Exception):
+                await bot.send_message(uid, "⚠️ <b>Majburiy obuna ishlamayapti</b>\n\n" + st["text"])
 
 
 @asynccontextmanager
