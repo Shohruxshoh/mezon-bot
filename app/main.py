@@ -1,11 +1,13 @@
 import asyncio
 import contextlib
 import logging
+import re
 from contextlib import asynccontextmanager
+from html import escape
 
 from aiogram.types import BotCommand, MenuButtonWebApp, WebAppInfo
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from .bot.core import bot, dp, info, webapp_url
@@ -14,6 +16,7 @@ from .config import ROOT, settings
 from .db import Session, get_settings, init_db
 from .routers import admin, olympiads, sales, tests, users, videos
 from .services import jobs, membership
+from .services.membership import handle
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("mezon")
@@ -86,6 +89,23 @@ async def revalidate_static(request, call_next):
 @app.get("/")
 async def index():
     return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/privacy")
+async def privacy():
+    """Maxfiylik siyosati (BotFather → Bot Settings → Privacy Policy). Aloqa ma'lumotlari sozlamalardan olinadi."""
+    async with Session() as s:
+        cfg = await get_settings(s)
+    phone = cfg["contact_phone"]
+    html = (WEB / "privacy.html").read_text(encoding="utf-8")
+    for k, v in {
+        "PHONE_TEL": re.sub(r"[^\d+]", "", phone),
+        "PHONE": phone,
+        "CHANNEL": handle(cfg["contact_telegram"]),
+        "INSTAGRAM": handle(cfg["instagram"]),
+    }.items():
+        html = html.replace("{{" + k + "}}", escape(v))
+    return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/health")

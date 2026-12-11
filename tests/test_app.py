@@ -325,3 +325,10 @@ def test_rating(c, monkeypatch):
 
     # soxta yoki yo'q token — eng ko'p vaqt
     assert solve(7, 5, token="123.fake")["duration_sec"] == tests_mod.MAX_DURATION
+
+
+def test_privacy_page(c):
+    r = c.get("/privacy")
+    assert r.status_code == 200 and "Maxfiylik siyosati" in r.text
+    assert "{{" not in r.text and "+998 91 082 48 82" in r.text and "tel:+998910824882" in r.text
+    assert "https://t.me/mezon_kitoblari" in r.text

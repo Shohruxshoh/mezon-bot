@@ -59,5 +59,6 @@ export async function render(el) {
 
     <div class="card mt small center muted">
       ${contacts(config)}
+      <div class="mt"><a href="/privacy" target="_blank" data-ext>Maxfiylik siyosati</a></div>
     </div>`;
 }
