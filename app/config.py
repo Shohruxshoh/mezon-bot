@@ -44,7 +44,7 @@ settings = Settings()
 # Kitob va sotuv ma'lumotlari (admin paneldagi sozlamalar uchun boshlang'ich qiymatlar)
 DEFAULT_SETTINGS = {
     "book_price": "100000",
-    "contact_telegram": "@mezonkitob",
+    "contact_telegram": "@mezon_kitoblari",
     "contact_phone": "+998 91 082 48 82",
     "instagram": "@mezon_kitoblari",
     # 1 = botdan foydalanish uchun Telegram kanalga obuna majburiy (bot kanalda admin bo'lishi kerak)

@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..bot.core import webapp_url
 from ..config import PLAN_NAMES
+from ..db import get_settings
 from ..models import Order, Payment, User, utcnow
 from ..utils import fmt_local
 from . import notify
@@ -52,10 +53,11 @@ async def decide_payment(s: AsyncSession, p: Payment, approve: bool) -> str | No
         )
     else:
         await s.commit()
+        contact = (await get_settings(s))["contact_telegram"]
         await notify.to_user(
             user.tg_id,
             "❌ To'lov tasdiqlanmadi. Chek noto'g'ri yoki summa mos emas bo'lishi mumkin.\n"
-            "Savol bo'lsa, @mezonkitob ga yozing.",
+            f"Savol bo'lsa, {contact} ga yozing.",
         )
     return None
 
