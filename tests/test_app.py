@@ -100,6 +100,12 @@ def test_scoring_hides_and_reveals_answers(c):
     assert c.get(f"/api/attempts/{r['id']}", headers=H(3)).status_code == 404  # boshqaning natijasi yopiq
 
 
+def _solve(c, uid, num):
+    t = c.get(f"/api/chapters/{num}/test", headers=H(uid)).json()
+    r = c.post(f"/api/chapters/{num}/submit", headers=H(uid), json={"answers": {}, "token": t["token"]})
+    assert r.status_code == 200
+
+
 def _upload_video(c, qid):
     r = c.post(f"/api/admin/questions/{qid}/video", headers=ADMIN, files={"file": ("v.mp4", b"\x00" * 2048, "video/mp4")})
     assert r.status_code == 200
@@ -112,6 +118,15 @@ def test_videos_free_when_subscriptions_off(c):
     assert c.post(f"/api/videos/{vids[0]}/play", headers=H(4)).status_code == 403
     assert c.get("/api/videos", headers=H(4)).json()["chapters"] == []
     c.patch("/api/admin/chapters/2", headers=ADMIN, json={"published": True})
+    # bob ochiq, lekin testi yechilmagan: videolar yopiq, havolalar berilmaydi
+    r = c.post(f"/api/videos/{vids[0]}/play", headers=H(4))
+    assert r.status_code == 403 and "2-bob testini" in r.json()["detail"]
+    lib = c.get("/api/videos", headers=H(4)).json()["chapters"]
+    assert lib[0]["unlocked"] is False and lib[0]["count"] == 5 and lib[0]["items"] == []
+    _solve(c, 4, 2)
+    lib = c.get("/api/videos", headers=H(4)).json()["chapters"]
+    assert lib[0]["unlocked"] is True and len(lib[0]["items"]) == 5
+    assert c.post(f"/api/videos/{vids[0]}/play", headers=H(3)).status_code == 403  # boshqa foydalanuvchiga hali yopiq
     for v in vids:  # obuna o'chiq: limit yo'q
         r = c.post(f"/api/videos/{v}/play", headers=H(4))
         assert r.status_code == 200 and r.json()["status"]["paid"] is False
@@ -128,6 +143,7 @@ def test_free_limit_and_subscription(c, monkeypatch):
     monkeypatch.setattr(settings, "subscriptions", True)
     c.patch("/api/admin/chapters/21", headers=ADMIN, json={"published": True})
     vids = [_upload_video(c, q) for q in (201, 202, 203, 204)]
+    _solve(c, 3, 21)
     for v in vids[:3]:
         assert c.post(f"/api/videos/{v}/play", headers=H(3)).status_code == 200
     # shu videoni qayta ko'rish limitni kamaytirmaydi

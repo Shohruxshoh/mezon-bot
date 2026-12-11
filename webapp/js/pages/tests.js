@@ -236,7 +236,7 @@ export async function renderVideos(el) {
   window.APP.video = r.status;
   el.innerHTML = `
     <h1 class="page-title">Video yechimlar</h1>
-    <p class="sub">Kitobdagi test savollarining bosqichma-bosqich video yechimlari.</p>
+    <p class="sub">Kitobdagi test savollarining bosqichma-bosqich video yechimlari. Bobning videolari uning testini yechgandan keyin ochiladi.</p>
     ${
       r.status.paid
         ? `<div class="card">${limitBar(r.status)}
@@ -249,7 +249,16 @@ export async function renderVideos(el) {
         ? r.chapters
             .map(
               (c) => `
-      <div class="section"><h3>${c.chapter}-bob. ${esc(c.title)}</h3></div>
+      <div class="section"><h3>${c.unlocked ? "" : "🔒 "}${c.chapter}-bob. ${esc(c.title)}</h3></div>
+      ${
+        c.unlocked
+          ? ""
+          : `<a class="card row" href="#/test/${c.chapter}" style="text-decoration:none;color:inherit">
+          <span class="medal">🔒</span>
+          <div class="grow"><b>${c.count} ta video yechim</b><div class="small muted">Avval ${c.chapter}-bob testini yeching — natijadan keyin videolar ochiladi</div></div>
+          <span class="btn primary sm">✏️ Testni yechish</span>
+        </a>`
+      }
       <div class="stack">${c.items
         .map(
           (i) => `
