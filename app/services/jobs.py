@@ -1,4 +1,4 @@
-"""Fon vazifalari: olimpiada e'loni, eslatma, boshlanishi va natijalari."""
+"""Fon vazifalari: vaqti tugagan testlar, olimpiada e'loni, eslatma, boshlanishi va natijalari."""
 import asyncio
 import logging
 from datetime import timedelta
@@ -95,8 +95,12 @@ async def _send_results(o: Olympiad, rows: list[dict], tg: dict) -> None:
 
 
 async def loop() -> None:
+    from ..routers.tests import finalize_expired_tests
+
     while True:
         try:
+            async with Session() as s:
+                await finalize_expired_tests(s)
             await tick()
             async with Session() as s:
                 pending = (

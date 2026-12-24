@@ -10,6 +10,7 @@ from ..models import User
 from ..services import membership
 from ..services.access import video_status
 from ..utils import clean_name, normalize_phone
+from .tests import active_chapter
 
 router = APIRouter(prefix="/api")
 
@@ -41,6 +42,7 @@ async def me(user: User = Depends(current_user), s: AsyncSession = Depends(get_s
         "user": user_out(user),
         "follow": {**membership.links(cfg), "ok": await membership.check(user.tg_id, cfg)},
         "video": await video_status(s, user),
+        "active_test": await active_chapter(s, user),  # boshlangan test: ilova to'g'ri o'sha yerda ochiladi
         "config": {
             "regions": REGIONS,
             "bot_username": bot_info["username"],

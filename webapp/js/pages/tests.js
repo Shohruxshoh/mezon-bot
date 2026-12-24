@@ -49,86 +49,152 @@ export async function renderList(el) {
 // ---------- Test yechish ----------
 
 export async function renderTake(el, [num]) {
-  const data = await api(`/api/chapters/${num}/test`);
+  const info = await api(`/api/chapters/${num}/test`);
+  let stop = null;
+  if (info.active_chapter !== null) {
+    // boshlangan test bor: faqat o'sha davom etadi
+    if (info.active_chapter !== +num) return window.APP.go(`test/${info.active_chapter}`, true);
+    stop = await runTest(el, num);
+    return () => stop();
+  }
+  el.innerHTML = `
+    <div class="mt"><span class="chip">${info.chapter.num}-bob</span></div>
+    <h1 class="page-title">${esc(info.chapter.title)}</h1>
+    <div class="card">
+      <dl class="kv">
+        <dt>Savollar</dt><dd>${info.questions} ta (a, b, c, d)</dd>
+        <dt>Vaqt</dt><dd>${info.minutes} daqiqa</dd>
+      </dl>
+    </div>
+    <div class="card mt small">
+      <b>Qoidalar</b>
+      <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted)">
+        <li>Test boshlangach, tugamaguncha undan chiqib bo'lmaydi.</li>
+        <li>Javob belgilanmaguncha keyingi savolga o'tilmaydi, oldingi savolga qaytib bo'lmaydi.</li>
+        <li>Vaqt to'xtamaydi: ilova yopilsa ham davom etadi.</li>
+        <li>${info.minutes} daqiqa tugasa, test o'zi yakunlanadi. Javobsiz savollar xato hisoblanadi.</li>
+        <li>Video yechimlar test tugagach ochiladi.</li>
+      </ul>
+    </div>
+    <button class="btn gold block mt" data-start>🚀 Testni boshlash</button>`;
+  const btn = el.querySelector("[data-start]");
+  let left = false;
+  btn.onclick = async () => {
+    btn.disabled = true;
+    try {
+      const s = await runTest(el, num, () => left);
+      if (left) s?.();
+      else stop = s;
+    } catch (e) {
+      toast(e.message, true);
+      btn.disabled = false;
+    }
+  };
+  return () => { left = true; stop?.(); };
+}
+
+// Savollar birma-bir: javob belgilanmasa keyingisi yo'q, orqaga qaytish yo'q. Hammasini server ham tekshiradi.
+async function runTest(el, num, cancelled = () => false) {
+  const data = await api(`/api/chapters/${num}/start`, { method: "POST" });
+  if (cancelled()) return null;
   const qs = data.questions;
-  const key = `mezon_test_${num}`;
-  const saved = JSON.parse(sessionStorage.getItem(key) || "null");
-  const st = saved && saved.ids?.join() === qs.map((q) => q.id).join() ? saved : { ids: qs.map((q) => q.id), answers: {}, started: Date.now(), cur: 0 };
-  st.token ||= data.token; // test boshlangan vaqt (server imzolagan) — davom ettirganda ham birinchisi qoladi
-  const save = () => sessionStorage.setItem(key, JSON.stringify(st));
-  save();
+  const skew = Date.parse(data.server_now) - Date.now(); // telefon soati noto'g'ri bo'lishi mumkin
+  const leftMs = () => Date.parse(data.end_at) - Date.now() - skew;
+  let answers = data.answers;
+  let sel = null, busy = false, done = false, retryAt = 0;
+  window.APP.lock(`test/${num}`);
   qs.forEach((q) => { new Image().src = q.image; });
+  const current = () => qs.findIndex((q) => !answers[q.id]);
 
   function draw() {
-    const q = qs[st.cur];
-    const answered = Object.keys(st.answers).length;
+    const cur = current();
+    const q = qs[cur];
+    const last = cur === qs.length - 1;
     el.innerHTML = `
       <div class="row" style="padding-top:12px">
-        <div class="grow"><span class="chip">${data.chapter.num}-bob</span></div>
-        <span class="timer muted small">⏱ <span id="tm">0:00</span></span>
+        <div class="grow"><span class="chip">${data.chapter.num}-bob</span> <b class="small">${cur + 1} / ${qs.length}</b></div>
+        <span class="timer" id="tm"></span>
       </div>
       <h2 style="margin-top:8px;font-size:16px">${esc(data.chapter.title)}</h2>
-      <div class="progress"><i style="width:${(answered / qs.length) * 100}%"></i></div>
-      <div class="qnav">${qs
-        .map((x, i) => `<button data-go="${i}" class="${i === st.cur ? "cur" : st.answers[x.id] ? "done" : ""}">${i + 1}</button>`)
-        .join("")}</div>
-      <div class="qimg"><div class="qwrap"><img src="${q.image}" alt="${q.num}-savol"><span class="qno">${st.cur + 1}</span></div></div>
-      <div class="opts">${["a", "b", "c", "d"]
-        .map((o) => `<button class="opt ${st.answers[q.id] === o ? "sel" : ""}" data-opt="${o}">${o}</button>`)
-        .join("")}</div>
-      <div class="btns">
-        <button class="btn ghost" data-prev ${st.cur === 0 ? "disabled" : ""}>‹ Oldingi</button>
-        ${st.cur < qs.length - 1 ? `<button class="btn primary" data-next>Keyingi ›</button>` : `<button class="btn gold" data-finish>Yakunlash ✓</button>`}
-      </div>
-      ${st.cur < qs.length - 1 && answered === qs.length ? `<button class="btn gold block mt" data-finish>Yakunlash ✓</button>` : ""}
-      <p class="small muted center mt">To'g'ri javob harfini tanlang. Kalkulyatordan foydalanmang 🙂</p>`;
+      <div class="progress"><i style="width:${(cur / qs.length) * 100}%"></i></div>
+      <div class="qimg mt"><div class="qwrap"><img src="${q.image}" alt="${q.num}-savol"><span class="qno">${cur + 1}</span></div></div>
+      <div class="opts">${["a", "b", "c", "d"].map((o) => `<button class="opt" data-opt="${o}">${o}</button>`).join("")}</div>
+      <button class="btn ${last ? "gold" : "primary"} block" data-next disabled>${last ? "Yakunlash ✓" : "Keyingi ›"}</button>
+      <p class="small muted center mt">Javobni belgilang, keyin "${last ? "Yakunlash" : "Keyingi"}" ni bosing. Keyin o'zgartirib bo'lmaydi.</p>`;
+    window.scrollTo(0, 0);
+    mark();
     tick();
   }
 
-  const tick = () => {
-    const t = el.querySelector("#tm");
-    if (t) t.textContent = fmtDur((Date.now() - st.started) / 1000);
-  };
-  const timer = setInterval(tick, 1000);
+  function mark() {
+    el.querySelectorAll("[data-opt]").forEach((b) => b.classList.toggle("sel", b.dataset.opt === sel));
+    el.querySelector("[data-next]").disabled = !sel || busy;
+  }
 
-  async function finish() {
-    const left = qs.length - Object.keys(st.answers).length;
-    if (left > 0) {
-      const ok = await confirmSheet(`${left} ta savolga javob bermadingiz. Baribir yakunlaysizmi?`, "Ha, yakunlash", "Davom etish");
-      if (!ok) return;
-    }
-    el.querySelectorAll("[data-finish]").forEach((b) => (b.disabled = true));
+  function apply(r) {
+    if (done) return;
+    if (!r.finished) { answers = r.answers; sel = null; return; }
+    done = true;
+    clearInterval(timer);
+    window.APP.lock(null);
+    sessionStorage.setItem(`mezon_result_${r.result.id}`, JSON.stringify(r.result));
+    haptic("success");
+    window.APP.go(`result/${r.result.id}`, true);
+  }
+
+  const send = () =>
+    api(`/api/attempts/${data.attempt_id}/answer`, { method: "POST", body: { question_id: qs[current()].id, answer: sel } });
+
+  async function next() {
+    if (!sel || busy || done) return;
+    busy = true;
+    mark();
     try {
-      const r = await api(`/api/chapters/${num}/submit`, {
-        method: "POST",
-        body: { answers: st.answers, token: st.token },
-      });
-      sessionStorage.removeItem(key);
-      sessionStorage.setItem(`mezon_result_${r.id}`, JSON.stringify(r));
-      haptic("success");
-      window.APP.go(`result/${r.id}`, true);
+      apply(await send());
+      busy = false;
+      if (!done) draw();
     } catch (e) {
+      busy = false;
       toast(e.message, true);
-      el.querySelectorAll("[data-finish]").forEach((b) => (b.disabled = false));
+      mark();
     }
+  }
+
+  // Vaqt tugadi: belgilangan, lekin yuborilmagan javob ham hisobga olinadi. Aloqa bo'lmasa qayta urinadi.
+  async function expire() {
+    if (busy || done || Date.now() < retryAt) return;
+    busy = true;
+    mark();
+    try {
+      if (sel) apply(await send());
+      if (!done) apply(await api(`/api/attempts/${data.attempt_id}/timeout`, { method: "POST" }));
+      toast("Vaqt tugadi — test yakunlandi");
+    } catch (e) {
+      retryAt = Date.now() + 4000;
+      toast(e.message, true);
+    }
+    busy = false;
+  }
+
+  function tick() {
+    const left = leftMs();
+    const tm = el.querySelector("#tm");
+    if (tm) {
+      tm.textContent = "⏱ " + fmtDur(left / 1000);
+      tm.classList.toggle("warn", left < 5 * 60000);
+    }
+    if (left <= 0) expire();
   }
 
   el.onclick = (e) => {
     const t = e.target.closest("button");
-    if (!t) return;
-    if (t.dataset.opt) {
-      st.answers[qs[st.cur].id] = t.dataset.opt;
-      haptic("light");
-      save();
-      draw();
-      if (st.cur < qs.length - 1) setTimeout(() => { st.cur++; save(); draw(); }, 280);
-    } else if (t.dataset.go) { st.cur = +t.dataset.go; save(); draw(); }
-    else if ("prev" in t.dataset) { st.cur--; save(); draw(); }
-    else if ("next" in t.dataset) { st.cur++; save(); draw(); }
-    else if ("finish" in t.dataset) finish();
+    if (!t || busy || done || leftMs() <= 0) return;
+    if (t.dataset.opt) { sel = t.dataset.opt; haptic("light"); mark(); }
+    else if ("next" in t.dataset) next();
   };
+  const timer = setInterval(tick, 1000);
   draw();
-  return () => { clearInterval(timer); el.onclick = null; };
+  return () => { done = true; clearInterval(timer); el.onclick = null; };
 }
 
 export function confirmSheet(text, yes, no) {

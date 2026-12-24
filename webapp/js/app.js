@@ -1,5 +1,5 @@
 import { api, tg } from "./api.js";
-import { errorBox, loader } from "./ui.js";
+import { errorBox, loader, toast } from "./ui.js";
 import * as home from "./pages/home.js";
 import * as about from "./pages/about.js";
 import * as register from "./pages/register.js";
@@ -34,18 +34,38 @@ const routes = [
 const el = document.getElementById("app");
 let cleanup = null;
 let booted = false;
+let locked = null; // boshlangan test yo'li: tugamaguncha boshqa sahifaga o'tib bo'lmaydi
+
+const currentPath = () => location.hash.replace(/^#\/?/, "").split("?")[0];
+const lockedMsg = () => toast("Test tugamaguncha chiqib bo'lmaydi", true);
+
+function lock(path) {
+  locked = path;
+  try {
+    if (path) tg?.enableClosingConfirmation?.();  // ilovani yopishda Telegram ogohlantiradi
+    else tg?.disableClosingConfirmation?.();
+  } catch {}
+}
+
+function onHash() {
+  if (!locked) return route();
+  if (currentPath() === locked) return;
+  history.pushState({ mezon: true }, "", "#/" + locked);  // brauzerning orqaga tugmasi: sahifa joyida qoladi
+  lockedMsg();
+}
 
 function back() {
   if (window.APP.overlay) return window.APP.overlay();   // katta ekrandagi video
   const modal = document.querySelector(".modal");
   if (modal) return modal.click();                      // ochiq pastki oyna (video, rasm)
-  const path = location.hash.replace(/^#\/?/, "").split("?")[0];
+  if (locked) return lockedMsg();
+  const path = currentPath();
   if (!path) return tg?.close();                       // bosh sahifa: ilovani yopamiz
   if (history.state?.mezon && !history.state.root) history.back();  // ilova ichidagi oldingi sahifa
   else go("", true);                                    // havola orqali ichki sahifadan ochilgan
 }
 
-window.APP = { user: null, video: null, config: null, refresh: loadMe, go };
+window.APP = { user: null, video: null, config: null, refresh: loadMe, go, lock };
 
 export function go(path, replace = false) {
   const h = "#/" + path.replace(/^#?\/?/, "");
@@ -63,7 +83,7 @@ async function loadMe() {
 async function route() {
   if (typeof cleanup === "function") cleanup();
   cleanup = null;
-  const path = location.hash.replace(/^#\/?/, "").split("?")[0];
+  const path = currentPath();
   const match = routes.find(([re]) => re.test(path)) || routes[0];
   const [re, fn, tab, needReg] = match;
   const params = path.match(re)?.slice(1) || [];
@@ -131,7 +151,9 @@ async function boot() {
     el.innerHTML = errorBox(msg, e.status !== 401);
     return;
   }
-  window.addEventListener("hashchange", route);
+  // boshlangan test bor: ilova qayta ochilganda ham to'g'ri testga
+  if (window.APP.active_test) history.replaceState(null, "", `#/test/${window.APP.active_test}`);
+  window.addEventListener("hashchange", onHash);
   route();
 }
 

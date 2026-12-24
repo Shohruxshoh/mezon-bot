@@ -65,6 +65,8 @@ Botda `/admin` yozing yoki ilovada **Profil → Admin panel** ga kiring.
 
 **Majburiy obuna:** foydalanuvchi Telegram kanalga obuna bo'lmaguncha bot ham, ilova ham faqat "Obuna bo'ling → ✅ Tekshirish" sahifasini ko'rsatadi. Telegram kanal a'zoligi bot orqali haqiqatda tekshiriladi. Obunadan chiqib ketgan foydalanuvchi 10 daqiqa ichida yana to'xtatiladi. Instagram obunasini tekshirishning imkoni yo'q (Instagram buning uchun API bermaydi). Shuning uchun Instagram havolasi faqat ko'rsatiladi. Ilovada "Tekshirish" tugmasi Instagram tugmasi bosilgandan keyingina ishlaydi. Adminlar tekshirilmaydi.
 
+**Test qoidalari:** "Testni boshlash" bosilgach 30 daqiqa ketadi va test tugamaguncha undan chiqib bo'lmaydi. Javob belgilanmaguncha keyingi savolga o'tilmaydi, oldingi savolga qaytib va javobni o'zgartirib bo'lmaydi. Vaqt va javoblar serverda saqlanadi: ilova yopilib qayta ochilsa, o'sha savoldan davom etadi, vaqt to'xtamaydi. Vaqt tugasa test o'zi yakunlanadi, javobsiz savollar xato hisoblanadi. Vaqtni o'zgartirish: `app/routers/tests.py` → `TEST_MINUTES`.
+
 **Testlar:** savol kitobdagi rasm ko'rinishida chiqadi, javob a/b/c/d tugmalari bilan tanlanadi. Natija sahifasida xatolar va to'g'ri javoblar ajratib ko'rsatiladi, har birining yonida "Yechimni videoda ko'rish" tugmasi bor.
 
 **Video limiti:** oyiga 3 ta bepul video (sozlamalarda o'zgartiriladi). Bir videoni qayta ko'rish limitni kamaytirmaydi. Video havolasi 15 daqiqa amal qiladi va faqat shu foydalanuvchiga beriladi. Hozir olimpiadada turgan savolning videosi olimpiada tugaguncha yopiq.

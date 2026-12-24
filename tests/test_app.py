@@ -83,27 +83,110 @@ def test_only_published_chapters_visible(c):
     ch = c.get("/api/chapters", headers=H(2)).json()
     assert [x["num"] for x in ch] == [1]
     assert c.get("/api/chapters/1/test", headers=H(2)).status_code == 200
-    assert c.post("/api/chapters/2/submit", headers=H(2), json={"answers": {}}).status_code == 404
+    assert c.post("/api/chapters/2/start", headers=H(2)).status_code == 404
+
+
+def _start(c, uid, num):
+    r = c.post(f"/api/chapters/{num}/start", headers=H(uid))
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def _answer(c, uid, t, i, ans):
+    return c.post(
+        f"/api/attempts/{t['attempt_id']}/answer", headers=H(uid), json={"question_id": t["questions"][i]["id"], "answer": ans}
+    )
+
+
+def _solve(c, uid, num, key="a" * 10):
+    t = _start(c, uid, num)
+    for i, k in enumerate(key):
+        r = _answer(c, uid, t, i, k)
+        assert r.status_code == 200
+    assert r.json()["finished"] is True
+    return r.json()["result"]
+
+
+def _clock(monkeypatch):
+    """Test routeridagi soatni oldinga surish uchun."""
+    from app.models import utcnow
+    from app.routers import tests as tests_mod
+
+    shift = {"s": 0}
+    monkeypatch.setattr(tests_mod, "utcnow", lambda: utcnow() + timedelta(seconds=shift["s"]))
+    return shift
 
 
 def test_scoring_hides_and_reveals_answers(c):
-    t = c.get("/api/chapters/1/test", headers=H(2)).json()
+    assert "image" not in c.get("/api/chapters/1/test", headers=H(2)).text  # savollar boshlashdan oldin berilmaydi
+    # 1-bob javoblari: 1–b, 2–d, 3–c, 4–c, 5–a, 6–b, 7–a, 8–d, 9–b, 10–a (birinchisi xato)
+    t = _start(c, 2, 1)
     assert "answer" not in t["questions"][0]
-    # 1-bob javoblari: 1–b, 2–d, 3–c, 4–c, 5–a, 6–b, 7–a, 8–d, 9–b, 10–a
-    key = "bdccabadba"
-    ans = {str(q["id"]): key[i] for i, q in enumerate(t["questions"])}
-    ans[str(t["questions"][0]["id"])] = "a"  # bitta xato
-    ans["99999"] = "a"  # begona savol e'tiborga olinmaydi
-    r = c.post("/api/chapters/1/submit", headers=H(2), json={"answers": ans, "duration_sec": 100}).json()
+    for i, k in enumerate("adccabadb"):
+        assert "result" not in _answer(c, 2, t, i, k).json()
+    assert c.get(f"/api/attempts/{t['attempt_id']}", headers=H(2)).status_code == 404  # tugamagan natija berilmaydi
+    r = _answer(c, 2, t, 9, "a").json()["result"]
     assert r["score"] == 9 and r["total"] == 10
     assert r["items"][0]["ok"] is False and r["items"][0]["correct"] == "b"
     assert c.get(f"/api/attempts/{r['id']}", headers=H(3)).status_code == 404  # boshqaning natijasi yopiq
 
 
-def _solve(c, uid, num):
-    t = c.get(f"/api/chapters/{num}/test", headers=H(uid)).json()
-    r = c.post(f"/api/chapters/{num}/submit", headers=H(uid), json={"answers": {}, "token": t["token"]})
-    assert r.status_code == 200
+def test_no_skip_no_change_no_exit(c):
+    t = _start(c, 3, 1)
+    assert _answer(c, 3, t, 1, "a").status_code == 409  # savol tashlab ketilmaydi
+    assert _answer(c, 3, t, 0, "x").status_code == 422
+    assert _answer(c, 2, t, 0, "a").status_code == 404  # birovning testi
+    assert _answer(c, 3, t, 0, "a").status_code == 200
+    first = str(t["questions"][0]["id"])
+    assert _answer(c, 3, t, 0, "b").json()["answers"] == {first: "a"}  # berilgan javob o'zgarmaydi
+    assert c.post(f"/api/attempts/{t['attempt_id']}/timeout", headers=H(3)).status_code == 409  # vaqtidan oldin yakunlab bo'lmaydi
+    # ilova qayta ochilsa: o'sha urinish, o'sha vaqt
+    assert c.get("/api/me", headers=H(3)).json()["active_test"] == 1
+    assert c.get("/api/chapters/2/test", headers=H(3)).json() == {"active_chapter": 1}
+    again = _start(c, 3, 1)
+    assert (again["attempt_id"], again["end_at"], again["answers"]) == (t["attempt_id"], t["end_at"], {first: "a"})
+    c.patch("/api/admin/chapters/2", headers=ADMIN, json={"published": True})
+    assert c.post("/api/chapters/2/start", headers=H(3)).status_code == 409  # boshqa testni boshlab bo'lmaydi
+    c.patch("/api/admin/chapters/2", headers=ADMIN, json={"published": False})
+    for i in range(1, 10):
+        r = _answer(c, 3, t, i, "a")
+    assert r.json()["finished"] is True
+    assert c.get("/api/me", headers=H(3)).json()["active_test"] is None
+
+
+def test_time_limit(c, monkeypatch):
+    from datetime import datetime
+
+    clock = _clock(monkeypatch)
+    t = _start(c, 4, 1)
+    left = datetime.fromisoformat(t["end_at"][:-1]) - datetime.fromisoformat(t["server_now"][:-1])
+    assert timedelta(minutes=29, seconds=58) < left <= timedelta(minutes=30)
+    _answer(c, 4, t, 0, "b")
+    clock["s"] = 30 * 60 + 1
+    r = c.post(f"/api/attempts/{t['attempt_id']}/timeout", headers=H(4)).json()["result"]
+    assert (r["score"], r["total"], r["duration_sec"]) == (1, 10, 1800)
+
+    # ilova yopilib ketgan: kechikkan javob qabul qilinmaydi
+    t = _start(c, 4, 1)
+    clock["s"] += 3600
+    r = _answer(c, 4, t, 0, "b").json()
+    assert r["finished"] and r["result"]["score"] == 0 and r["result"]["duration_sec"] == 1800
+
+    # umuman qaytmagan foydalanuvchining testini fon vazifasi yakunlaydi
+    import asyncio
+
+    from app.db import Session
+    from app.routers.tests import finalize_expired_tests
+
+    t = _start(c, 4, 1)
+    clock["s"] += 3600
+
+    async def run():
+        async with Session() as s:
+            await finalize_expired_tests(s)
+
+    asyncio.run(run())
+    assert c.get(f"/api/attempts/{t['attempt_id']}", headers=H(4)).json()["duration_sec"] == 1800
 
 
 def _upload_video(c, qid):
@@ -301,12 +384,7 @@ def test_follow_status(c, monkeypatch):
 
 
 def test_rating(c, monkeypatch):
-    from types import SimpleNamespace
-
-    from app.routers import tests as tests_mod
-
-    now = {"v": 1_000_000}
-    monkeypatch.setattr(tests_mod, "time", SimpleNamespace(time=lambda: now["v"]))
+    clock = _clock(monkeypatch)
     region = "Xorazm viloyati"
     for uid in (5, 6, 7):
         c.post(
@@ -316,17 +394,14 @@ def test_rating(c, monkeypatch):
         )
     key = "bdccabadba"  # 1-bob javoblari
 
-    def solve(uid, seconds, wrong=0, token=None):
-        t = c.get("/api/chapters/1/test", headers=H(uid)).json()
-        assert "questions" in t, t
-        ans = {str(q["id"]): key[i] for i, q in enumerate(t["questions"])}
-        for q in t["questions"][:wrong]:
-            ans[str(q["id"])] = "x"
-        now["v"] += seconds
-        r = c.post("/api/chapters/1/submit", headers=H(uid), json={"answers": ans, "token": token or t["token"], "duration_sec": 1})
-        return r.json()
+    def solve(uid, seconds, wrong=0):
+        t = _start(c, uid, 1)
+        clock["s"] += seconds
+        for i, k in enumerate(key):
+            r = _answer(c, uid, t, i, ("a" if k != "a" else "b") if i < wrong else k)
+        return r.json()["result"]
 
-    assert solve(5, 300)["duration_sec"] == 300  # vaqt serverda o'lchanadi, brauzerdagi 1 soniya emas
+    assert abs(solve(5, 300)["duration_sec"] - 300) <= 1  # vaqt serverda o'lchanadi
     solve(6, 200)
     solve(7, 50, wrong=1)
     solve(5, 10)  # qayta yechish reytingni o'zgartirmaydi: birinchi urinish hisoblanadi
@@ -334,13 +409,10 @@ def test_rating(c, monkeypatch):
     solve(1, 5)  # admin reytingda ko'rinmaydi
 
     r = c.get("/api/rating", headers=H(5), params={"region": region}).json()
-    top = [(x["name"], x["rank"], x["score"], x["duration_sec"]) for x in r["top"]]
+    top = [(x["name"], x["rank"], x["score"], round(x["duration_sec"], -1)) for x in r["top"]]
     assert top == [("Ism6 F.", 1, 10, 200), ("Ism5 F.", 2, 10, 300), ("Ism7 F.", 3, 9, 50)]
     assert r["me"]["rank"] == 2 and r["total"] == 3
     assert all(x["name"] != "Ism1 F." for x in c.get("/api/rating", headers=H(5)).json()["top"])
-
-    # soxta yoki yo'q token — eng ko'p vaqt
-    assert solve(7, 5, token="123.fake")["duration_sec"] == tests_mod.MAX_DURATION
 
 
 def test_privacy_page(c):
