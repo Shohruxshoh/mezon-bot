@@ -50,7 +50,9 @@ async def seed(s: AsyncSession) -> None:
         if await s.get(Setting, k) is None:
             s.add(Setting(key=k, value=v))
     path = ROOT / "seed" / "variants.json"
-    if await s.get(Setting, "variants_loaded") is None and path.exists():
+    if await s.get(Setting, "variants_loaded") is None:
+        if not path.exists():  # jim o'tib ketmasin: eski testlar bilan ishga tushib qolardi
+            raise RuntimeError(f"Variantlar fayli topilmadi: {path}")
         for c in (await s.execute(select(Chapter))).scalars().all():
             c.num += ARCHIVE_OFFSET
             c.published = False

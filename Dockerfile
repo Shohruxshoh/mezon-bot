@@ -7,7 +7,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY webapp ./webapp
-COPY seed/questions.json ./seed/questions.json
+COPY seed/variants.json ./seed/variants.json
 # media/ va data/ — tashqi papkalar (docker-compose volumes)
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]

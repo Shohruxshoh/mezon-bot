@@ -503,3 +503,9 @@ def test_archived_tests_hidden(c):
     assert all(x["score"] < 500 for x in c.get("/api/rating", headers=H(2)).json()["top"])
     o = {"title": "Eski", "start_local": "2099-01-01T10:00", "duration_min": 10, "chapters": [101], "count": 5, "announce": False}
     assert c.post("/api/admin/olympiads", headers=ADMIN, json=o).status_code == 422
+
+
+def test_docker_image_has_seed():
+    root = Path(__file__).parents[1]
+    assert "COPY seed/variants.json ./seed/variants.json" in (root / "Dockerfile").read_text(encoding="utf-8")
+    assert "seed" not in (root / ".dockerignore").read_text(encoding="utf-8").split()
