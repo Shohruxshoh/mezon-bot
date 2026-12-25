@@ -5,6 +5,7 @@ import os
 import tempfile
 import time
 from datetime import timedelta
+from pathlib import Path
 from urllib.parse import urlencode
 
 _tmp = tempfile.mkdtemp()
@@ -26,6 +27,10 @@ from app.auth import validate_init_data  # noqa: E402
 from app.main import app  # noqa: E402
 
 ADMIN = {"X-Dev-User": "1"}
+
+
+VARIANTS = json.loads((Path(__file__).parents[1] / "seed" / "variants.json").read_text(encoding="utf-8"))
+KEY1 = "".join(q["answer"] for q in VARIANTS[0]["questions"])  # 1-variant javoblari
 
 
 def H(uid):
@@ -69,9 +74,55 @@ def test_requires_auth_and_registration(c):
     assert r.status_code == 422
 
 
-def test_seeded_250_questions(c):
+def test_seeded_questions(c):
     ch = c.get("/api/chapters", headers=ADMIN).json()  # admin yopiq boblarni ham ko'radi
-    assert len(ch) == 25 and sum(x["questions"] for x in ch) == 250
+    assert len(ch) == 30 and sum(x["questions"] for x in ch) == 300
+
+
+def test_variants(c):
+    from app.config import ROOT
+
+    seed = json.loads((ROOT / "seed" / "variants.json").read_text(encoding="utf-8"))
+    ch = c.get("/api/chapters", headers=ADMIN).json()
+    assert [x["num"] for x in ch] == [*range(1, 31)]
+    assert all(x["questions"] == 10 and not x["published"] for x in ch)
+    assert all((ROOT / "media" / q["image"]).is_file() for v in seed for q in v["questions"])
+    key = "".join(q["answer"] for q in seed[2]["questions"])
+    assert _solve(c, 1, 3, key)["score"] == 10
+
+
+def test_variants_keep_old_data(tmp_path):
+    """Ishlab turgan baza: eski bob testlari, natijalar va savollar o'chmaydi, faqat arxivlanadi; ikkinchi marta yuklanmaydi."""
+    import asyncio
+
+    from sqlalchemy import func, select
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app.db import seed
+    from app.models import Attempt, Base, Chapter, Question, User
+
+    async def run():
+        eng = create_async_engine(f"sqlite+aiosqlite:///{(tmp_path / 'old.db').as_posix()}")
+        async with eng.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        S = async_sessionmaker(eng, expire_on_commit=False)
+        async with S() as s:
+            for n in range(1, 26):
+                s.add(Chapter(num=n, title=f"Bob {n}", page=n, published=n == 1, questions=[Question(num=1, image="x", answer="a")]))
+            s.add(User(tg_id=1))
+            await s.flush()
+            s.add(Attempt(user_id=1, chapter_id=1, question_ids=[1], answers={"1": "a"}, score=1, total=1))
+            await s.commit()
+        for _ in range(2):
+            async with S() as s:
+                await seed(s)
+        async with S() as s:
+            old = await s.get(Chapter, (await s.get(Attempt, 1)).chapter_id)
+            assert (old.num, old.title, old.published) == (101, "Bob 1", False)
+            assert (await s.execute(select(func.count()).select_from(Chapter))).scalar_one() == 55
+        await eng.dispose()
+
+    asyncio.run(run())
 
 
 def test_only_published_chapters_visible(c):
@@ -119,13 +170,13 @@ def _clock(monkeypatch):
 
 def test_scoring_hides_and_reveals_answers(c):
     assert "image" not in c.get("/api/chapters/1/test", headers=H(2)).text  # savollar boshlashdan oldin berilmaydi
-    # 1-bob javoblari: 1–b, 2–d, 3–c, 4–c, 5–a, 6–b, 7–a, 8–d, 9–b, 10–a (birinchisi xato)
+    assert KEY1[0] == "b"  # birinchisiga ataylab xato javob beramiz
     t = _start(c, 2, 1)
     assert "answer" not in t["questions"][0]
-    for i, k in enumerate("adccabadb"):
+    for i, k in enumerate("a" + KEY1[1:9]):
         assert "result" not in _answer(c, 2, t, i, k).json()
     assert c.get(f"/api/attempts/{t['attempt_id']}", headers=H(2)).status_code == 404  # tugamagan natija berilmaydi
-    r = _answer(c, 2, t, 9, "a").json()["result"]
+    r = _answer(c, 2, t, 9, KEY1[9]).json()["result"]
     assert r["score"] == 9 and r["total"] == 10
     assert r["items"][0]["ok"] is False and r["items"][0]["correct"] == "b"
     assert c.get(f"/api/attempts/{r['id']}", headers=H(3)).status_code == 404  # boshqaning natijasi yopiq
@@ -203,7 +254,7 @@ def test_videos_free_when_subscriptions_off(c):
     c.patch("/api/admin/chapters/2", headers=ADMIN, json={"published": True})
     # bob ochiq, lekin testi yechilmagan: videolar yopiq, havolalar berilmaydi
     r = c.post(f"/api/videos/{vids[0]}/play", headers=H(4))
-    assert r.status_code == 403 and "2-bob testini" in r.json()["detail"]
+    assert r.status_code == 403 and "2-variantni" in r.json()["detail"]
     lib = c.get("/api/videos", headers=H(4)).json()["chapters"]
     assert lib[0]["unlocked"] is False and lib[0]["count"] == 5 and lib[0]["items"] == []
     _solve(c, 4, 2)
@@ -392,7 +443,7 @@ def test_rating(c, monkeypatch):
             headers=H(uid),
             json={"first_name": f"Ism{uid}", "last_name": "Fam", "phone": f"90 000 00 1{uid}", "region": region},
         )
-    key = "bdccabadba"  # 1-bob javoblari
+    key = KEY1
 
     def solve(uid, seconds, wrong=0):
         t = _start(c, uid, 1)
@@ -420,3 +471,35 @@ def test_privacy_page(c):
     assert r.status_code == 200 and "Maxfiylik siyosati" in r.text
     assert "{{" not in r.text and "+998 91 082 48 82" in r.text and "tel:+998910824882" in r.text
     assert "https://t.me/mezon_kitoblari" in r.text
+
+
+def test_archived_tests_hidden(c):
+    """Eski kitob testlari (101+) hech qayerda ko'rinmaydi, reytingga ham kirmaydi."""
+    import asyncio
+
+    from app.db import Session
+    from app.models import Attempt, Chapter, Question, User, utcnow
+    from sqlalchemy import select
+
+    vid = _upload_video(c, 21)
+
+    async def add():
+        async with Session() as s:
+            ch = Chapter(num=101, title="Eski", published=True, questions=[Question(num=1, image="x", answer="a", video_id=vid)])
+            s.add(ch)
+            await s.flush()
+            u = (await s.execute(select(User).where(User.tg_id == 2))).scalar_one()
+            s.add(Attempt(user_id=u.id, chapter_id=ch.id, question_ids=[ch.questions[0].id], score=500, total=500, finished_at=utcnow()))
+            await s.commit()
+
+    asyncio.run(add())
+    for h in (ADMIN, H(2)):
+        assert 101 not in [x["num"] for x in c.get("/api/chapters", headers=h).json()]
+        assert 101 not in [x["chapter"] for x in c.get("/api/videos", headers=h).json()["chapters"]]
+        assert c.post("/api/chapters/101/start", headers=h).status_code == 404
+    assert 101 not in [x["num"] for x in c.get("/api/admin/chapters", headers=ADMIN).json()]
+    assert c.patch("/api/admin/chapters/101", headers=ADMIN, json={"published": True}).status_code == 404
+    assert 101 not in [x["chapter"] for x in c.get("/api/attempts", headers=H(2)).json()]
+    assert all(x["score"] < 500 for x in c.get("/api/rating", headers=H(2)).json()["top"])
+    o = {"title": "Eski", "start_local": "2099-01-01T10:00", "duration_min": 10, "chapters": [101], "count": 5, "announce": False}
+    assert c.post("/api/admin/olympiads", headers=ADMIN, json=o).status_code == 422

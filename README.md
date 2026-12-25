@@ -1,6 +1,6 @@
 # MEZON — Telegram bot va Web App
 
-Ilova kitobni tanishtiradi va buyurtma qabul qiladi. Unda kitobdagi 250 ta test bor (25 bob × 10 savol), lekin foydalanuvchiga faqat admin ochgan boblar ko'rinadi. Natijadan keyin har bir savolning video yechimini ko'rish mumkin. Olimpiadalar belgilangan vaqtda o'tadi va reyting chiqadi.
+Ilova kitobni tanishtiradi va buyurtma qabul qiladi. Unda 30 ta aralash variant (300 savol) bor, lekin foydalanuvchiga faqat admin ochgan variantlar ko'rinadi. Natijadan keyin har bir savolning video yechimini ko'rish mumkin. Olimpiadalar belgilangan vaqtda o'tadi va reyting chiqadi.
 
 **Obuna hozircha o'chiq** (`SUBSCRIPTIONS=0`): videolar cheklovsiz bepul, obuna va to'lov hech qayerda ko'rinmaydi. Yoqish uchun `.env` ga `SUBSCRIPTIONS=1` yozib, `docker compose up -d` qiling. Shunda oyiga 3 ta video bepul bo'ladi, qolgani obuna bilan (pastdagi "Obuna" bo'limi).
 
@@ -14,12 +14,13 @@ Ilova kitobni tanishtiradi va buyurtma qabul qiladi. Unda kitobdagi 250 ta test 
 | `app/bot/handlers.py` | Bot: `/start`, buyurtma, chek qabul qilish, admin tugmalari |
 | `app/services/jobs.py` | Olimpiada e'loni, 1 soat oldin eslatma, boshlanish xabari, natijalar |
 | `webapp/` | Web App (HTML, CSS, JS, build kerak emas) |
-| `seed/questions.json` | Kitobdan olingan savollar va javoblar |
+| `seed/questions.json` | Eski kitob testlari (ilovada ishlatilmaydi) |
 | `media/questions/` | Savol rasmlari (kitobdan qirqilgan) |
 | `media/promo/` | "Kitob haqida" sahifasidagi reklama videolari |
 | `media/videos/` | Admin yuklagan video yechimlar (avtomatik yaratiladi) |
 | `data/mezon.db` | Baza (avtomatik yaratiladi) |
 | `tools/extract_tests.py` | Kitob PDF'idan savollarni qayta chiqarish |
+| `tools/build_variants.py` | `../testlar-1-5-bob` dagi 300 testdan 30 variant: rasmlar + `seed/variants.json` |
 
 ## 1. Tayyorgarlik
 
@@ -54,7 +55,7 @@ Bot ishga tushganda menyu tugmasi (MEZON) o'zi sozlanadi. Ixtiyoriy: BotFather'd
 
 Botda `/admin` yozing yoki ilovada **Profil → Admin panel** ga kiring.
 
-1. **Testlar va video:** 25 ta bob katakchada ko'rinadi (🟩 ochiq, ⬜ yopiq). Bobni bosing va **Ochish** tugmasi bilan uning testini foydalanuvchilarga oching. Yopiq boblar faqat adminga 🔒 belgisi bilan ko'rinadi. Har savolga MP4 video yuklang (1 GB gacha). Kerak bo'lsa, to'g'ri javobni shu yerda tuzating.
+1. **Testlar va video:** variantlar katakchada ko'rinadi (🟩 ochiq, ⬜ yopiq). Variantni bosing va **Ochish** tugmasi bilan uning testini foydalanuvchilarga oching. Yopiq variantlar faqat adminga 🔒 belgisi bilan ko'rinadi. Har savolga MP4 video yuklang (1 GB gacha). Kerak bo'lsa, to'g'ri javobni shu yerda tuzating.
 2. **Sozlamalar:** kitob narxi va aloqa ma'lumotlari. Obuna yoqilganda bu yerda obuna narxlari va karta raqami ham chiqadi (hozirgi qiymatlar vaqtinchalik: 29 000 / 75 000 / 240 000 so'm, karta `8600 0000 0000 0000`).
 3. **Majburiy obuna:** **Sozlamalar** dagi "Telegram kanal" va "Instagram" maydonlariga sahifalaringizni yozing. "Kanalga obuna majburiy" — **Ha** (standart) yoki **Yo'q**.
 4. **Olimpiadalar:** nomi, vaqti (Toshkent vaqti), davomiyligi, savollar soni va boblarni tanlang. "E'lon qilish" belgilansa, hamma foydalanuvchiga bot orqali xabar boradi.
@@ -109,7 +110,7 @@ Kitob PDF'i o'zgarsa:
 .venv\Scripts\python tools/extract_tests.py --sheet
 ```
 
-Skript `media/questions/*.png` va `seed/questions.json` ni yangilaydi. `seed/sheets/` dagi varaqlarda har bobni ko'z bilan tekshirib chiqing. Seed faqat bo'sh bazaga yoziladi. Ishlayotgan bazadagi javoblarni admin panel orqali tuzating.
+Skript `media/questions/*.png` va `seed/questions.json` ni yangilaydi. `seed/sheets/` dagi varaqlarda har bobni ko'z bilan tekshirib chiqing. Bu eski testlar endi ilovaga yuklanmaydi: ilova `seed/variants.json` dan foydalanadi. Ishlayotgan bazadagi javoblarni admin panel orqali tuzating.
 
 ## Zaxira nusxa
 

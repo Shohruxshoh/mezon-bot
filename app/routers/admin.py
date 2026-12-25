@@ -218,7 +218,7 @@ async def chapters_list(s: AsyncSession = Depends(get_session)):
             )
         ).all()
     )
-    rows = (await s.execute(select(Chapter).order_by(Chapter.num))).scalars().all()
+    rows = (await s.execute(select(Chapter).where(Chapter.active()).order_by(Chapter.num))).scalars().all()
     return [{"num": c.num, "title": c.title, "published": c.published, "videos": vids.get(c.id, 0)} for c in rows]
 
 
@@ -228,7 +228,7 @@ class PublishIn(BaseModel):
 
 @router.patch("/chapters/{num}")
 async def chapter_publish(num: int, data: PublishIn, s: AsyncSession = Depends(get_session)):
-    c = (await s.execute(select(Chapter).where(Chapter.num == num))).scalar_one_or_none()
+    c = (await s.execute(select(Chapter).where(Chapter.num == num, Chapter.active()))).scalar_one_or_none()
     if not c:
         raise HTTPException(404)
     c.published = data.published
@@ -238,7 +238,7 @@ async def chapter_publish(num: int, data: PublishIn, s: AsyncSession = Depends(g
 
 @router.get("/chapters/{num}/questions")
 async def chapter_questions(num: int, s: AsyncSession = Depends(get_session)):
-    c = (await s.execute(select(Chapter).where(Chapter.num == num))).scalar_one_or_none()
+    c = (await s.execute(select(Chapter).where(Chapter.num == num, Chapter.active()))).scalar_one_or_none()
     if not c:
         raise HTTPException(404)
     rows = (
@@ -318,7 +318,7 @@ async def question_video(qid: int, file: UploadFile = File(...), s: AsyncSession
     rel = f"videos/ch{c.num:02d}_q{q.num:02d}_{int(time.time())}.mp4"
     size = await _save_upload(file, rel, MAX_VIDEO)
     old = q.video_id
-    v = Video(path=rel, size=size, title=f"{c.num}-bob, {q.num}-savol yechimi")
+    v = Video(path=rel, size=size, title=f"{c.num}-variant, {q.num}-savol yechimi")
     s.add(v)
     await s.flush()
     q.video_id = v.id
@@ -397,9 +397,9 @@ async def olympiad_create(data: OlympiadIn, s: AsyncSession = Depends(get_sessio
     start = max(start, now)  # joriy daqiqa tanlansa — darhol boshlanadi
     ids = data.question_ids
     if not ids:
-        q = select(Question.id)
+        q = select(Question.id).join(Chapter, Chapter.id == Question.chapter_id).where(Chapter.active())
         if data.chapters:
-            q = q.join(Chapter, Chapter.id == Question.chapter_id).where(Chapter.num.in_(data.chapters))
+            q = q.where(Chapter.num.in_(data.chapters))
         pool = list((await s.execute(q)).scalars())
         if not pool:
             raise HTTPException(422, "Savollar topilmadi")

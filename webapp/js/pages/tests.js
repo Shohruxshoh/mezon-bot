@@ -18,10 +18,10 @@ export async function renderList(el) {
   }
   el.innerHTML = `
     <h1 class="page-title">Testlar</h1>
-    <p class="sub">MEZON kitobidagi rasmli testlar. Yechib bo'lgach, har bir savolning video yechimini ko'rasiz.</p>
-    ${admin ? `<div class="card small" style="background:#eef4fb">⚙️ Admin: ${open} ta bob ochiq, ${chapters.length - open} ta yopiq (🔒 — faqat sizga ko'rinadi). <a href="#/admin/questions">Boshqarish ›</a></div>` : ""}
+    <p class="sub">Har variantda 10 ta aralash savol. Yechib bo'lgach, har bir savolning video yechimini ko'rasiz.</p>
+    ${admin ? `<div class="card small" style="background:#eef4fb">⚙️ Admin: ${open} ta variant ochiq, ${chapters.length - open} ta yopiq (🔒 — faqat sizga ko'rinadi). <a href="#/admin/questions">Boshqarish ›</a></div>` : ""}
     <div class="card row mt" style="padding:12px 14px">
-      <div class="grow"><b>${done} / ${chapters.length}</b> bob yechildi
+      <div class="grow"><b>${done} / ${chapters.length}</b> variant yechildi
         <div class="progress"><i style="width:${(done / chapters.length) * 100}%"></i></div>
       </div>
       <a class="btn ghost sm" href="#/videos">🎬 Videolar</a>
@@ -37,13 +37,13 @@ export async function renderList(el) {
           (c) => `
         <a class="chapter" href="#/test/${c.num}">
           <div class="n">${c.published ? c.num : "🔒"}</div>
-          <div class="t">${esc(c.title)}<small>${c.published ? "" : `${c.num}-bob · yopiq · `}${c.questions} ta savol${c.videos ? ` · 🎬 ${c.videos} ta video` : ""} · kitobda ${c.page}-bet</small></div>
+          <div class="t">${c.num}-variant<small>${esc(c.title)} · ${c.published ? "" : "yopiq · "}${c.questions} ta savol${c.videos ? ` · 🎬 ${c.videos} ta video` : ""}${c.page ? ` · kitobda ${c.page}-bet` : ""}</small></div>
           ${c.best !== null ? `<span class="score-pill ${scoreClass(c.best, c.questions)}">${c.best}/${c.questions}</span>` : `<span class="score-pill">›</span>`}
         </a>`
         )
         .join("")}
     </div>
-    ${open < 25 && !admin ? `<div class="mt2">${bookPromo("Qolgan boblarning testlari — MEZON kitobida")}</div>` : ""}`;
+    ${!admin ? `<div class="mt2">${bookPromo("Ko'proq masalalar — MEZON kitobida")}</div>` : ""}`;
 }
 
 // ---------- Test yechish ----------
@@ -58,7 +58,7 @@ export async function renderTake(el, [num]) {
     return () => stop();
   }
   el.innerHTML = `
-    <div class="mt"><span class="chip">${info.chapter.num}-bob</span></div>
+    <div class="mt"><span class="chip">${info.chapter.num}-variant</span></div>
     <h1 class="page-title">${esc(info.chapter.title)}</h1>
     <div class="card">
       <dl class="kv">
@@ -112,7 +112,7 @@ async function runTest(el, num, cancelled = () => false) {
     const last = cur === qs.length - 1;
     el.innerHTML = `
       <div class="row" style="padding-top:12px">
-        <div class="grow"><span class="chip">${data.chapter.num}-bob</span> <b class="small">${cur + 1} / ${qs.length}</b></div>
+        <div class="grow"><span class="chip">${data.chapter.num}-variant</span> <b class="small">${cur + 1} / ${qs.length}</b></div>
         <span class="timer" id="tm"></span>
       </div>
       <h2 style="margin-top:8px;font-size:16px">${esc(data.chapter.title)}</h2>
@@ -214,7 +214,7 @@ export function confirmSheet(text, yes, no) {
 
 const verdict = (score, total) => {
   const p = score / total;
-  if (p >= 0.9) return ["Ajoyib! 🎉", "Keyingi bobga o'tishingiz mumkin."];
+  if (p >= 0.9) return ["Ajoyib! 🎉", "Keyingi variantga o'tishingiz mumkin."];
   if (p >= 0.7) return ["Yaxshi natija! 👍", "Xato qilgan savollaringiz videosini ko'ring va o'sha bo'limlarni qayta o'qing."];
   return ["Mashq qilish kerak 💪", "Kitobdagi namunalarni qayta yeching va video yechimlarni ko'ring."];
 };
@@ -228,14 +228,14 @@ export function resultItems(items, filter = "all") {
     <div class="ritem ${i.ok ? "ok" : "bad"}">
       <div class="head">
         <span class="mark">${i.ok ? "✓" : "✗"}</span>
-        <div class="grow">${i.index}-savol <span class="muted">· ${i.chapter}-bob, ${i.num}</span></div>
+        <div class="grow">${i.index}-savol <span class="muted">· ${i.chapter}-variant, ${i.num}</span></div>
         <span class="small">${i.your ? `Siz: <b>${i.your}</b>` : `<span class="muted">javobsiz</span>`}${i.ok ? "" : ` · To'g'ri: <b>${i.correct}</b>`}</span>
       </div>
       <div class="body">
         <details ${i.ok ? "" : "open"}><summary>Savolni ${i.ok ? "ko'rish" : "yashirish"}</summary><div class="qwrap"><img src="${i.image}" alt="" loading="lazy"><span class="qno">${i.index}</span></div></details>
         ${
           i.video_id
-            ? `<button class="vbtn" data-video="${i.video_id}" data-title="${i.chapter}-bob, ${i.num}-savol"><span class="play">▶</span>Yechimni videoda ko'rish</button>`
+            ? `<button class="vbtn" data-video="${i.video_id}" data-title="${i.chapter}-variant, ${i.num}-savol"><span class="play">▶</span>Yechimni videoda ko'rish</button>`
             : `<div class="vbtn none">🎬 Video yechim tez orada qo'shiladi</div>`
         }
       </div>
@@ -275,7 +275,7 @@ export async function renderResult(el, [id]) {
       <div class="ring" style="--p:${pct};--c:${color}"><div><div><b>${r.score}/${r.total}</b><small>to'g'ri</small></div></div></div>
       <h2>${title}</h2>
       <p class="muted small" style="margin:4px 0 0">${tip}</p>
-      <p class="small" style="margin:10px 0 0">${r.chapter ? `${r.chapter}-bob · ` : ""}⏱ ${fmtDur(r.duration_sec)}</p>
+      <p class="small" style="margin:10px 0 0">${r.chapter ? `${r.chapter}-variant · ` : ""}⏱ ${fmtDur(r.duration_sec)}</p>
     </div>
 
     ${window.APP.video.paid ? `<div class="card mt">${limitBar(window.APP.video)}</div>` : ""}
@@ -287,10 +287,10 @@ export async function renderResult(el, [id]) {
     </div>
     <div id="items" class="mt">${resultItems(r.items, wrong ? "bad" : "all")}</div>
 
-    <div class="mt2">${bookPromo(r.chapter ? `Bu savollar MEZON kitobining ${r.chapter}-bobidan` : undefined)}</div>
+    <div class="mt2">${bookPromo("Bunday masalalarni MEZON kitobi bilan o'rganing")}</div>
     <div class="btns mt">
       ${r.chapter ? `<a class="btn ghost" href="#/test/${r.chapter}">↻ Qayta yechish</a>` : ""}
-      ${next ? `<a class="btn primary" href="#/test/${next.num}">${next.num}-bob ›</a>` : ""}
+      ${next ? `<a class="btn primary" href="#/test/${next.num}">${next.num}-variant ›</a>` : ""}
     </div>`;
   bindResult(el, r.items);
 }
@@ -302,7 +302,7 @@ export async function renderVideos(el) {
   window.APP.video = r.status;
   el.innerHTML = `
     <h1 class="page-title">Video yechimlar</h1>
-    <p class="sub">Kitobdagi test savollarining bosqichma-bosqich video yechimlari. Bobning videolari uning testini yechgandan keyin ochiladi.</p>
+    <p class="sub">Kitobdagi test savollarining bosqichma-bosqich video yechimlari. Variantning videolari uni yechgandan keyin ochiladi.</p>
     ${
       r.status.paid
         ? `<div class="card">${limitBar(r.status)}
@@ -315,13 +315,13 @@ export async function renderVideos(el) {
         ? r.chapters
             .map(
               (c) => `
-      <div class="section"><h3>${c.unlocked ? "" : "🔒 "}${c.chapter}-bob. ${esc(c.title)}</h3></div>
+      <div class="section"><h3>${c.unlocked ? "" : "🔒 "}${c.chapter}-variant. ${esc(c.title)}</h3></div>
       ${
         c.unlocked
           ? ""
           : `<a class="card row" href="#/test/${c.chapter}" style="text-decoration:none;color:inherit">
           <span class="medal">🔒</span>
-          <div class="grow"><b>${c.count} ta video yechim</b><div class="small muted">Avval ${c.chapter}-bob testini yeching — natijadan keyin videolar ochiladi</div></div>
+          <div class="grow"><b>${c.count} ta video yechim</b><div class="small muted">Avval ${c.chapter}-variantni yeching — natijadan keyin videolar ochiladi</div></div>
           <span class="btn primary sm">✏️ Testni yechish</span>
         </a>`
       }
@@ -330,8 +330,8 @@ export async function renderVideos(el) {
           (i) => `
         <div class="card row" style="padding:10px">
           <img src="${i.image}" alt="" style="width:92px;height:64px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #eee" loading="lazy">
-          <div class="grow"><b>${i.num}-savol</b><div class="small muted">${c.chapter}-bob testi</div></div>
-          <button class="btn primary sm" data-video="${i.video_id}" data-title="${c.chapter}-bob, ${i.num}-savol">▶</button>
+          <div class="grow"><b>${i.num}-savol</b><div class="small muted">${c.chapter}-variant</div></div>
+          <button class="btn primary sm" data-video="${i.video_id}" data-title="${c.chapter}-variant, ${i.num}-savol">▶</button>
         </div>`
         )
         .join("")}</div>`
@@ -357,14 +357,14 @@ export async function renderRating(el) {
     const r = await api(`/api/rating${region ? `?region=${encodeURIComponent(region)}` : ""}`);
     el.innerHTML = `
       <h1 class="page-title">Reyting</h1>
-      <p class="sub">Ko'p to'g'ri javob topgan yuqorida, teng bo'lsa — tezroq yechgan. Har bobning birinchi urinishi hisoblanadi. ${r.total} ishtirokchi</p>
+      <p class="sub">Ko'p to'g'ri javob topgan yuqorida, teng bo'lsa — tezroq yechgan. Har variantning birinchi urinishi hisoblanadi. ${r.total} ishtirokchi</p>
       <div class="btns">
         <button class="btn sm ${region ? "ghost" : "primary"}" data-region="">🇺🇿 Respublika</button>
         <button class="btn sm ${region ? "primary" : "ghost"}" data-region="${esc(user.region)}">📍 ${esc(user.region.replace(" viloyati", ""))}</button>
       </div>
       ${
         r.me
-          ? `<div class="card mt row"><span class="medal">${medal(r.me.rank)}</span><div class="grow"><b>Sizning o'rningiz: ${r.me.rank}</b><div class="small muted">${r.me.score} ta to'g'ri · ${r.me.chapters} bob · ${fmtDur(r.me.duration_sec)}</div></div></div>`
+          ? `<div class="card mt row"><span class="medal">${medal(r.me.rank)}</span><div class="grow"><b>Sizning o'rningiz: ${r.me.rank}</b><div class="small muted">${r.me.score} ta to'g'ri · ${r.me.chapters} variant · ${fmtDur(r.me.duration_sec)}</div></div></div>`
           : `<div class="card mt small">Reytingga kirish uchun <a href="#/tests">testlarni yeching</a>.</div>`
       }
       <div class="card mt" style="padding:6px 10px">
@@ -374,7 +374,7 @@ export async function renderRating(el) {
                 .map(
                   (x) => `<tr class="${x.user_id === user.id ? "me" : ""}">
               <td class="rk">${x.rank <= 3 ? `<span class="medal">${medal(x.rank)}</span>` : x.rank}</td>
-              <td>${esc(x.name)}<div class="small muted">${esc((x.region || "").replace(" viloyati", ""))} · ${x.chapters} bob</div></td>
+              <td>${esc(x.name)}<div class="small muted">${esc((x.region || "").replace(" viloyati", ""))} · ${x.chapters} variant</div></td>
               <td class="sc">${x.score} ta<div class="small muted" style="font-weight:500">${fmtDur(x.duration_sec)}</div></td></tr>`
                 )
                 .join("")}</table>`

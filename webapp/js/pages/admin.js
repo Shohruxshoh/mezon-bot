@@ -173,13 +173,13 @@ async function questions(el) {
     const pub = r.chapter.published;
     const openCount = chs.filter((c) => c.published).length;
     el.innerHTML = `
-      <p class="small muted" style="margin-top:0">Foydalanuvchilar faqat siz ochgan boblarning testini ko'radi. Hozir <b>${openCount}</b> ta bob ochiq. Bobni bosib tanlang:</p>
+      <p class="small muted" style="margin-top:0">Foydalanuvchilar faqat siz ochgan variantlarni ko'radi. Hozir <b>${openCount}</b> ta variant ochiq. Variantni bosib tanlang:</p>
       <div class="chgrid">${chs
         .map((c) => `<button class="${c.published ? "pub" : ""} ${c.num === num ? "cur" : ""}" data-ch="${c.num}" title="${esc(c.title)}">${c.num}${c.videos ? `<small>🎬${c.videos}</small>` : ""}</button>`)
         .join("")}</div>
       <div class="small muted" style="margin:6px 0 12px">🟩 ochiq · ⬜ yopiq · 🎬 videolar soni</div>
       <div class="card pubcard ${pub ? "on" : ""}">
-        <div class="grow"><b>${num}-bob. ${esc(r.chapter.title)}</b>
+        <div class="grow"><b>${num}-variant. ${esc(r.chapter.title)}</b>
           <div class="small">${pub ? "✅ Foydalanuvchilarga ochiq" : "🔒 Yopiq — faqat adminga ko'rinadi"}</div></div>
         <button class="btn sm ${pub ? "ghost" : "primary"}" data-pub="${pub ? 0 : 1}">${pub ? "Yopish" : "Ochish"}</button>
       </div>
@@ -210,7 +210,7 @@ async function questions(el) {
     if (pb) {
       const published = pb.dataset.pub === "1";
       await api(`/api/admin/chapters/${num}`, { method: "PATCH", body: { published } });
-      toast(published ? `${num}-bob testi ochildi` : `${num}-bob testi yopildi`);
+      toast(published ? `${num}-variant ochildi` : `${num}-variant yopildi`);
       return load();
     }
     const card = e.target.closest("[data-q]");
@@ -255,7 +255,7 @@ async function questions(el) {
 
 async function olympiads(el) {
   const load = async () => {
-    const list = await api("/api/admin/olympiads");
+    const [list, chs] = await Promise.all([api("/api/admin/olympiads"), api("/api/admin/chapters")]);
     const tomorrow = new Date(Date.now() + 86400000);
     const def = `${tomorrow.toISOString().slice(0, 10)}T10:00`;
     el.innerHTML = `
@@ -269,8 +269,8 @@ async function olympiads(el) {
             <label class="field" style="width:110px"><span>Daqiqa</span><input class="input" type="number" name="duration_min" value="60" min="5" max="600"></label>
           </div>
           <label class="field"><span>Savollar soni</span><input class="input" type="number" name="count" value="20" min="1" max="100"></label>
-          <div class="field"><span>Qaysi boblardan (bo'sh = hammasidan)</span>
-            <div class="btns" style="gap:6px">${Array.from({ length: 25 }, (_, i) => `<label class="chip" style="cursor:pointer"><input type="checkbox" name="ch" value="${i + 1}" style="margin:0"> ${i + 1}</label>`).join("")}</div>
+          <div class="field"><span>Qaysi variantlardan (bo'sh = hammasidan)</span>
+            <div class="btns" style="gap:6px">${chs.map((c) => `<label class="chip" style="cursor:pointer"><input type="checkbox" name="ch" value="${c.num}" style="margin:0"> ${c.num}</label>`).join("")}</div>
           </div>
           <label class="row small" style="margin-bottom:14px"><input type="checkbox" name="announce" checked> Barcha foydalanuvchilarga bot orqali e'lon qilish</label>
           <button class="btn primary block">Yaratish</button>

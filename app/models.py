@@ -34,7 +34,11 @@ class User(Base):
         return f"{self.first_name or ''} {self.last_name or ''}".strip() or (self.tg_name or "")
 
 
+ARCHIVE_OFFSET = 100  # eski kitob testlari (1–25-bob) 101–125 raqamga o'tkazilgan: hech qayerda ko'rinmaydi
+
+
 class Chapter(Base):
+    """Test varianti (jadval nomi tarixiy)."""
     __tablename__ = "chapters"
     id: Mapped[int] = mapped_column(primary_key=True)
     num: Mapped[int] = mapped_column(Integer, unique=True)
@@ -43,6 +47,11 @@ class Chapter(Base):
     # Test foydalanuvchilarga faqat admin ochganda ko'rinadi (kitob qiymatini saqlash uchun)
     published: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     questions: Mapped[list["Question"]] = relationship(back_populates="chapter", order_by="Question.num")
+
+    @classmethod
+    def active(cls):
+        """So'rov sharti: arxivdagi eski testlarsiz."""
+        return cls.num <= ARCHIVE_OFFSET
 
 
 class Video(Base):

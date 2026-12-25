@@ -25,7 +25,7 @@ class AnswerIn(BaseModel):
 
 @router.get("/chapters")
 async def chapters(user: User = Depends(registered_user), s: AsyncSession = Depends(get_session)):
-    q = select(Chapter).order_by(Chapter.num)
+    q = select(Chapter).where(Chapter.active()).order_by(Chapter.num)
     if not is_admin(user):  # admin yopiq boblarni ham ko'radi (tekshirish uchun)
         q = q.where(Chapter.published.is_(True))
     rows = (await s.execute(q)).scalars().all()
@@ -63,9 +63,9 @@ async def chapters(user: User = Depends(registered_user), s: AsyncSession = Depe
 
 
 async def _chapter(s: AsyncSession, num: int, user: User) -> Chapter:
-    c = (await s.execute(select(Chapter).where(Chapter.num == num))).scalar_one_or_none()
+    c = (await s.execute(select(Chapter).where(Chapter.num == num, Chapter.active()))).scalar_one_or_none()
     if not c or not (c.published or is_admin(user)):
-        raise HTTPException(404, "Bob topilmadi")
+        raise HTTPException(404, "Variant topilmadi")
     return c
 
 
@@ -134,14 +134,14 @@ async def chapter_start(num: int, user: User = Depends(registered_user), s: Asyn
     if a:
         c = await s.get(Chapter, a.chapter_id)
         if c.num != num:
-            raise HTTPException(409, f"Avval boshlangan {c.num}-bob testini yakunlang")
+            raise HTTPException(409, f"Avval boshlangan {c.num}-variantni yakunlang")
     else:
         c = await _chapter(s, num, user)
         ids = list(
             (await s.execute(select(Question.id).where(Question.chapter_id == c.id).order_by(Question.num))).scalars()
         )
         if not ids:
-            raise HTTPException(409, "Bu bobda hali savollar yo'q")
+            raise HTTPException(409, "Bu variantda hali savollar yo'q")
         a = Attempt(user_id=user.id, chapter_id=c.id, question_ids=ids, answers={}, total=len(ids), started_at=utcnow())
         s.add(a)
         await s.commit()
@@ -208,7 +208,7 @@ async def my_attempts(user: User = Depends(registered_user), s: AsyncSession = D
         await s.execute(
             select(Attempt, Chapter.num, Chapter.title)
             .join(Chapter, Chapter.id == Attempt.chapter_id)
-            .where(Attempt.user_id == user.id, Attempt.finished_at.isnot(None))
+            .where(Attempt.user_id == user.id, Attempt.finished_at.isnot(None), Chapter.active())
             .order_by(Attempt.id.desc())
             .limit(50)
         )
@@ -246,7 +246,8 @@ async def test_ranking(s: AsyncSession, region: str | None = None) -> list[dict]
     qayta yechib reytingni ko'tarib bo'lmasin). Ko'p to'g'ri javob yuqorida; teng bo'lsa — kam vaqt."""
     first = (
         select(func.min(Attempt.id))
-        .where(Attempt.chapter_id.isnot(None), Attempt.finished_at.isnot(None))
+        .join(Chapter, Chapter.id == Attempt.chapter_id)
+        .where(Attempt.finished_at.isnot(None), Chapter.active())
         .group_by(Attempt.user_id, Attempt.chapter_id)
     )
     q = select(Attempt, User).join(User, User.id == Attempt.user_id).where(Attempt.id.in_(first))

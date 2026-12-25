@@ -30,7 +30,7 @@ async def library(user: User = Depends(registered_user), s: AsyncSession = Depen
     q = (
         select(Question, Chapter)
         .join(Chapter, Chapter.id == Question.chapter_id)
-        .where(Question.video_id.isnot(None))
+        .where(Question.video_id.isnot(None), Chapter.active())
         .order_by(Chapter.num, Question.num)
     )
     if not is_admin(user):
@@ -88,7 +88,7 @@ async def _allowed(s: AsyncSession, user: User, video_id: int) -> str | None:
         return None
     open_nums = sorted({num for _, _, num, pub in rows if pub})
     if open_nums:
-        return f"Video yechim test yechilgandan keyin ochiladi. Avval {open_nums[0]}-bob testini yeching."
+        return f"Video yechim test yechilgandan keyin ochiladi. Avval {open_nums[0]}-variantni yeching."
     return "Bu video hozircha yopiq"
 
 

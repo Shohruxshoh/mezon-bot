@@ -5,7 +5,7 @@ from sqlalchemy import inspect, select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from .config import DEFAULT_SETTINGS, ROOT, settings
-from .models import Base, Chapter, Question, Setting
+from .models import ARCHIVE_OFFSET, Base, Chapter, Question, Setting
 
 engine = create_async_engine(settings.database_url)
 Session = async_sessionmaker(engine, expire_on_commit=False)
@@ -43,18 +43,21 @@ def _add_missing_columns(conn) -> None:
 
 
 async def seed(s: AsyncSession) -> None:
-    """Boblar va savollarni seed/questions.json dan yuklaydi (faqat bo'sh bazaga)."""
+    """Sozlamalar va 30 ta aralash variantni (seed/variants.json, 300 savol) yuklaydi. Variantlar bir marta
+    yuklanadi, boshida yopiq. Bazada eski kitob testlari bo'lsa, ular arxivlanadi: raqami +100, yopiq.
+    Yozuvlar o'chirilmaydi — o'tgan olimpiadalar natijalari o'sha savollarga bog'langan."""
     for k, v in DEFAULT_SETTINGS.items():
         if await s.get(Setting, k) is None:
             s.add(Setting(key=k, value=v))
-    if (await s.execute(select(Chapter.id).limit(1))).first() is None:
-        path = ROOT / "seed" / "questions.json"
-        if path.exists():
-            for ch in json.loads(path.read_text(encoding="utf-8")):
-                c = Chapter(num=ch["num"], title=ch["title"], page=ch["start"] - 1)
-                s.add(c)
-                for q in ch["questions"]:
-                    c.questions.append(Question(num=q["num"], image=q["image"], answer=q["answer"]))
+    path = ROOT / "seed" / "variants.json"
+    if await s.get(Setting, "variants_loaded") is None and path.exists():
+        for c in (await s.execute(select(Chapter))).scalars().all():
+            c.num += ARCHIVE_OFFSET
+            c.published = False
+        await s.flush()
+        for v in json.loads(path.read_text(encoding="utf-8")):
+            s.add(Chapter(num=v["num"], title=v["title"], page=0, questions=[Question(**q) for q in v["questions"]]))
+        s.add(Setting(key="variants_loaded", value="1"))
     await s.commit()
 
 
