@@ -15,12 +15,51 @@ router = APIRouter(prefix="/api")
 
 TEST_MINUTES = 30
 LIMIT = timedelta(minutes=TEST_MINUTES)
+PASS_PERCENT = 70  # keyingi variant ochilishi uchun kerakli natija
 GRACE = timedelta(seconds=10)  # oxirgi soniyada yuborilgan javob uchun tarmoq kechikishi
 
 
 class AnswerIn(BaseModel):
     question_id: int
     answer: str = Field(pattern="^[abcd]$")
+
+
+async def variant_locks(s: AsyncSession, user: User) -> dict[int, dict]:
+    """Qulflangan variantlar: {num: {"num": avval ishlanadigan variant, "text": sabab}}.
+
+    Ochiq variantlar ketma-ket yechiladi: oldingilarining har birida biror urinish kamida
+    PASS_PERCENT bo'lishi kerak. Yopiq va savolsiz variantlar yo'lni to'smaydi. Adminga cheklov yo'q."""
+    if is_admin(user):
+        return {}
+    rows = (
+        await s.execute(
+            select(Chapter.id, Chapter.num, func.count(Question.id))
+            .join(Question, Question.chapter_id == Chapter.id)
+            .where(Chapter.active(), Chapter.published.is_(True))
+            .group_by(Chapter.id, Chapter.num)
+            .order_by(Chapter.num)
+        )
+    ).all()
+    tried, passed = set(), set()
+    done = await s.execute(
+        select(Attempt.chapter_id, Attempt.score, Attempt.total).where(
+            Attempt.user_id == user.id, Attempt.chapter_id.isnot(None), Attempt.finished_at.isnot(None)
+        )
+    )
+    for cid, sc, total in done.all():
+        tried.add(cid)
+        if total and sc * 100 >= total * PASS_PERCENT:
+            passed.add(cid)
+    locks: dict[int, dict] = {}
+    first = None  # hali o'tilmagan birinchi variant
+    for cid, num, count in rows:
+        if first:
+            locks[num] = first
+        elif cid not in passed:
+            need = -(-count * PASS_PERCENT // 100)
+            again = "qayta ishlang" if cid in tried else "ishlang"
+            first = {"num": num, "text": f"Avval {num}-variantni {again}: kamida {need} ta to'g'ri javob ({PASS_PERCENT}%) kerak"}
+    return locks
 
 
 @router.get("/chapters")
@@ -48,11 +87,13 @@ async def chapters(user: User = Depends(registered_user), s: AsyncSession = Depe
             )
         ).all()
     )
+    locks = await variant_locks(s, user)
     return [
         {
             "num": c.num,
             "title": c.title,
             "page": c.page,
+            "locked": locks.get(c.num),
             "questions": counts.get(c.id, 0),
             "videos": videos.get(c.id, 0),
             "best": best.get(c.id),
@@ -123,6 +164,8 @@ async def chapter_test(num: int, user: User = Depends(registered_user), s: Async
         "active_chapter": None,
         "chapter": {"num": c.num, "title": c.title, "page": c.page},
         "questions": count,
+        "pass_percent": PASS_PERCENT,
+        "locked": (await variant_locks(s, user)).get(num),
         "minutes": TEST_MINUTES,
     }
 
@@ -137,6 +180,8 @@ async def chapter_start(num: int, user: User = Depends(registered_user), s: Asyn
             raise HTTPException(409, f"Avval boshlangan {c.num}-variantni yakunlang")
     else:
         c = await _chapter(s, num, user)
+        if lock := (await variant_locks(s, user)).get(num):
+            raise HTTPException(403, lock["text"])
         ids = list(
             (await s.execute(select(Question.id).where(Question.chapter_id == c.id).order_by(Question.num))).scalars()
         )

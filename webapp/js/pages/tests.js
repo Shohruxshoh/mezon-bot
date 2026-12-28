@@ -18,7 +18,7 @@ export async function renderList(el) {
   }
   el.innerHTML = `
     <h1 class="page-title">Testlar</h1>
-    <p class="sub">Har variantda 10 ta aralash savol. Yechib bo'lgach, har bir savolning video yechimini ko'rasiz.</p>
+    <p class="sub">Har variantda 10 ta aralash savol. Keyingi variant oldingisida kamida 70% to'plaganingizda ochiladi. Yechib bo'lgach, har bir savolning video yechimini ko'rasiz.</p>
     ${admin ? `<div class="card small" style="background:#eef4fb">⚙️ Admin: ${open} ta variant ochiq, ${chapters.length - open} ta yopiq (🔒 — faqat sizga ko'rinadi). <a href="#/admin/questions">Boshqarish ›</a></div>` : ""}
     <div class="card row mt" style="padding:12px 14px">
       <div class="grow"><b>${done} / ${chapters.length}</b> variant yechildi
@@ -35,8 +35,8 @@ export async function renderList(el) {
       ${chapters
         .map(
           (c) => `
-        <a class="chapter" href="#/test/${c.num}">
-          <div class="n">${c.published ? c.num : "🔒"}</div>
+        <a class="chapter${c.locked ? " locked" : ""}" href="#/test/${c.num}"${c.locked ? ` data-lock="${esc(c.locked.text)}"` : ""}>
+          <div class="n">${c.published && !c.locked ? c.num : "🔒"}</div>
           <div class="t">${c.num}-variant<small>${esc(c.title)} · ${c.published ? "" : "yopiq · "}${c.questions} ta savol${c.videos ? ` · 🎬 ${c.videos} ta video` : ""}${c.page ? ` · kitobda ${c.page}-bet` : ""}</small></div>
           ${c.best !== null ? `<span class="score-pill ${scoreClass(c.best, c.questions)}">${c.best}/${c.questions}</span>` : `<span class="score-pill">›</span>`}
         </a>`
@@ -44,6 +44,12 @@ export async function renderList(el) {
         .join("")}
     </div>
     ${!admin ? `<div class="mt2">${bookPromo("Ko'proq masalalar — MEZON kitobida")}</div>` : ""}`;
+  el.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-lock]");
+    if (!a) return;
+    e.preventDefault();
+    toast(a.dataset.lock, true);
+  });
 }
 
 // ---------- Test yechish ----------
@@ -56,6 +62,13 @@ export async function renderTake(el, [num]) {
     if (info.active_chapter !== +num) return window.APP.go(`test/${info.active_chapter}`, true);
     stop = await runTest(el, num);
     return () => stop();
+  }
+  if (info.locked) {
+    el.innerHTML = `
+      <div class="empty mt"><div class="big">🔒</div><b>${info.chapter.num}-variant hali yopiq</b><br>${esc(info.locked.text)}.</div>
+      <a class="btn primary block" href="#/test/${info.locked.num}">${info.locked.num}-variantga o'tish ›</a>
+      <a class="btn ghost block mt" href="#/tests">Barcha variantlar</a>`;
+    return;
   }
   el.innerHTML = `
     <div class="mt"><span class="chip">${info.chapter.num}-variant</span></div>
@@ -73,6 +86,7 @@ export async function renderTake(el, [num]) {
         <li>Javob belgilanmaguncha keyingi savolga o'tilmaydi, oldingi savolga qaytib bo'lmaydi.</li>
         <li>Vaqt to'xtamaydi: ilova yopilsa ham davom etadi.</li>
         <li>${info.minutes} daqiqa tugasa, test o'zi yakunlanadi. Javobsiz savollar xato hisoblanadi.</li>
+        <li>Keyingi variantga o'tish uchun kamida ${info.pass_percent}% to'g'ri javob kerak.</li>
         <li>Video yechimlar test tugagach ochiladi.</li>
       </ul>
     </div>
@@ -214,7 +228,7 @@ export function confirmSheet(text, yes, no) {
 
 const verdict = (score, total) => {
   const p = score / total;
-  if (p >= 0.9) return ["Ajoyib! 🎉", "Keyingi variantga o'tishingiz mumkin."];
+  if (p >= 0.9) return ["Ajoyib! 🎉", "Shu zaylda davom eting."];
   if (p >= 0.7) return ["Yaxshi natija! 👍", "Xato qilgan savollaringiz videosini ko'ring va o'sha bo'limlarni qayta o'qing."];
   return ["Mashq qilish kerak 💪", "Kitobdagi namunalarni qayta yeching va video yechimlarni ko'ring."];
 };
@@ -287,10 +301,11 @@ export async function renderResult(el, [id]) {
     </div>
     <div id="items" class="mt">${resultItems(r.items, wrong ? "bad" : "all")}</div>
 
+    ${next?.locked ? `<div class="card mt small">🔒 <b>${next.num}-variant yopiq.</b> ${esc(next.locked.text)}.</div>` : ""}
     <div class="mt2">${bookPromo("Bunday masalalarni MEZON kitobi bilan o'rganing")}</div>
     <div class="btns mt">
-      ${r.chapter ? `<a class="btn ghost" href="#/test/${r.chapter}">↻ Qayta yechish</a>` : ""}
-      ${next ? `<a class="btn primary" href="#/test/${next.num}">${next.num}-variant ›</a>` : ""}
+      ${r.chapter ? `<a class="btn ${next?.locked?.num === r.chapter ? "primary" : "ghost"}" href="#/test/${r.chapter}">↻ Qayta yechish</a>` : ""}
+      ${next && !next.locked ? `<a class="btn primary" href="#/test/${next.num}">${next.num}-variant ›</a>` : ""}
     </div>`;
   bindResult(el, r.items);
 }

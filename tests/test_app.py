@@ -158,6 +158,11 @@ def _solve(c, uid, num, key="a" * 10):
     return r.json()["result"]
 
 
+def _key(num, wrong=0):
+    key = [q["answer"] for q in VARIANTS[num - 1]["questions"]]
+    return "".join(("a" if k != "a" else "b") if i < wrong else k for i, k in enumerate(key))
+
+
 def _clock(monkeypatch):
     """Test routeridagi soatni oldinga surish uchun."""
     from app.models import utcnow
@@ -257,6 +262,8 @@ def test_videos_free_when_subscriptions_off(c):
     assert r.status_code == 403 and "2-variantni" in r.json()["detail"]
     lib = c.get("/api/videos", headers=H(4)).json()["chapters"]
     assert lib[0]["unlocked"] is False and lib[0]["count"] == 5 and lib[0]["items"] == []
+    assert c.post("/api/chapters/2/start", headers=H(4)).status_code == 403  # 1-variantdan 70% yo'q
+    _solve(c, 4, 1, KEY1)
     _solve(c, 4, 2)
     lib = c.get("/api/videos", headers=H(4)).json()["chapters"]
     assert lib[0]["unlocked"] is True and len(lib[0]["items"]) == 5
@@ -277,6 +284,8 @@ def test_free_limit_and_subscription(c, monkeypatch):
     monkeypatch.setattr(settings, "subscriptions", True)
     c.patch("/api/admin/chapters/21", headers=ADMIN, json={"published": True})
     vids = [_upload_video(c, q) for q in (201, 202, 203, 204)]
+    _solve(c, 3, 1, KEY1)
+    _solve(c, 3, 2, _key(2))
     _solve(c, 3, 21)
     for v in vids[:3]:
         assert c.post(f"/api/videos/{v}/play", headers=H(3)).status_code == 200
@@ -464,6 +473,38 @@ def test_rating(c, monkeypatch):
     assert top == [("Ism6 F.", 1, 10, 200), ("Ism5 F.", 2, 10, 300), ("Ism7 F.", 3, 9, 50)]
     assert r["me"]["rank"] == 2 and r["total"] == 3
     assert all(x["name"] != "Ism1 F." for x in c.get("/api/rating", headers=H(5)).json()["top"])
+
+
+def test_variants_in_order(c):
+    """Keyingi variant oldingisida kamida 70% to'plangandan keyin ochiladi."""
+    c.post(
+        "/api/me/register",
+        headers=H(8),
+        json={"first_name": "Ism8", "last_name": "Fam", "phone": "90 000 00 08", "region": "Navoiy viloyati"},
+    )
+    for n in (2, 3, 6):
+        c.patch(f"/api/admin/chapters/{n}", headers=ADMIN, json={"published": True})
+
+    def locks():
+        return {x["num"]: x["locked"] and x["locked"]["num"] for x in c.get("/api/chapters", headers=H(8)).json()}
+
+    def refused(num, text):
+        r = c.post(f"/api/chapters/{num}/start", headers=H(8))
+        assert r.status_code == 403 and text in r.json()["detail"], r.text
+
+    assert locks() == {1: None, 2: 1, 3: 1, 6: 1, 21: 1}
+    _solve(c, 8, 1, _key(1, wrong=4))  # 6/10 yetmaydi
+    refused(2, "Avval 1-variantni qayta ishlang: kamida 7 ta")
+    _solve(c, 8, 1, _key(1, wrong=3))  # 7/10 yetadi
+    assert locks() == {1: None, 2: None, 3: 2, 6: 2, 21: 2}
+    refused(3, "Avval 2-variantni ishlang: kamida 7 ta")
+    refused(6, "Avval 2-variantni ishlang")
+    assert c.get("/api/chapters/3/test", headers=H(8)).json()["locked"]["num"] == 2
+    _solve(c, 8, 1, _key(1, wrong=10))  # keyingi yomon natija ochilganini yopmaydi
+    _solve(c, 8, 2, _key(2))
+    _solve(c, 8, 3, _key(3))
+    assert locks()[6] is None  # 4 va 5 admin tomonidan yopiq: yo'lni to'smaydi
+    assert all(x["locked"] is None for x in c.get("/api/chapters", headers=ADMIN).json())
 
 
 def test_privacy_page(c):

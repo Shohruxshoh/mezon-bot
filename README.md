@@ -68,6 +68,8 @@ Botda `/admin` yozing yoki ilovada **Profil → Admin panel** ga kiring.
 
 **Test qoidalari:** "Testni boshlash" bosilgach 30 daqiqa ketadi va test tugamaguncha undan chiqib bo'lmaydi. Javob belgilanmaguncha keyingi savolga o'tilmaydi, oldingi savolga qaytib va javobni o'zgartirib bo'lmaydi. Vaqt va javoblar serverda saqlanadi: ilova yopilib qayta ochilsa, o'sha savoldan davom etadi, vaqt to'xtamaydi. Vaqt tugasa test o'zi yakunlanadi, javobsiz savollar xato hisoblanadi. Vaqtni o'zgartirish: `app/routers/tests.py` → `TEST_MINUTES`.
 
+**Variantlar ketma-ketligi:** keyingi ochiq variantni boshlash uchun oldingisida kamida 70% (10 tadan 7 ta) to'g'ri javob kerak. Aks holda "Avval 2-variantni ishlang" degan xabar chiqadi. Variantni qayta yechish mumkin, eng yaxshi natija hisoblanadi. Admin yopib qo'ygan variantlar yo'lni to'smaydi, adminlarga cheklov yo'q. Foizni o'zgartirish: shu fayldagi `PASS_PERCENT` (ro'yxat tepasidagi "70%" yozuvi `webapp/js/pages/tests.js` da).
+
 **Testlar:** savol kitobdagi rasm ko'rinishida chiqadi, javob a/b/c/d tugmalari bilan tanlanadi. Natija sahifasida xatolar va to'g'ri javoblar ajratib ko'rsatiladi, har birining yonida "Yechimni videoda ko'rish" tugmasi bor.
 
 **Video limiti:** oyiga 3 ta bepul video (sozlamalarda o'zgartiriladi). Bir videoni qayta ko'rish limitni kamaytirmaydi. Video havolasi 15 daqiqa amal qiladi va faqat shu foydalanuvchiga beriladi. Hozir olimpiadada turgan savolning videosi olimpiada tugaguncha yopiq.
