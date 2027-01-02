@@ -393,13 +393,13 @@ async function settings(el) {
   el.innerHTML = `
     <form class="card">
       ${F.map(([k, t]) => `<label class="field"><span>${t}</span><input class="input" name="${k}" value="${esc(s[k])}"></label>`).join("")}
-      <label class="field"><span>Kanalga obuna majburiy</span>
+      <label class="field"><span>Kanal va Instagram obunasi majburiy</span>
         <select class="input" name="require_follow">
           <option value="1" ${s.require_follow === "1" ? "selected" : ""}>Ha — obuna bo'lmagan foydalana olmaydi</option>
           <option value="0" ${s.require_follow !== "1" ? "selected" : ""}>Yo'q</option>
         </select>
         <small data-follow-status style="display:block;margin-top:6px;font-weight:600"></small>
-        <small class="muted" style="display:block;margin-top:6px">Bot Telegram kanalga admin qilib qo'shilgan bo'lishi kerak. Instagram obunasini tekshirib bo'lmaydi, u faqat havola sifatida ko'rsatiladi.</small>
+        <small class="muted" style="display:block;margin-top:6px">Bot Telegram kanalga admin qilib qo'shilgan bo'lishi kerak. Instagram obunasini tekshirib bo'lmaydi, faqat Instagram tugmasi bosilgani tekshiriladi.</small>
       </label>
       <button class="btn primary block">Saqlash</button>
     </form>`;

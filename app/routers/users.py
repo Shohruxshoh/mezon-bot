@@ -40,7 +40,7 @@ async def me(user: User = Depends(current_user), s: AsyncSession = Depends(get_s
     cfg = await get_settings(s)
     return {
         "user": user_out(user),
-        "follow": {**membership.links(cfg), "ok": await membership.check(user.tg_id, cfg)},
+        "follow": {**membership.links(cfg), **await membership.check(user, cfg, fresh=True)},
         "video": await video_status(s, user),
         "active_test": await active_chapter(s, user),  # boshlangan test: ilova to'g'ri o'sha yerda ochiladi
         "config": {
@@ -64,7 +64,15 @@ async def me(user: User = Depends(current_user), s: AsyncSession = Depends(get_s
 @router.post("/me/follow-check")
 async def follow_check(user: User = Depends(current_user), s: AsyncSession = Depends(get_session)):
     """"Tekshirish" tugmasi: keshsiz, Telegram'dan qaytadan so'raydi."""
-    return {"ok": await membership.is_member(s, user.tg_id, fresh=True)}
+    return await membership.status(s, user, fresh=True)
+
+
+@router.post("/me/instagram")
+async def instagram_opened(user: User = Depends(current_user), s: AsyncSession = Depends(get_session)):
+    """Obuna sahifasidagi Instagram tugmasi bosildi."""
+    user.ig_opened = True
+    await s.commit()
+    return {"ok": True}
 
 
 @router.post("/me/register")

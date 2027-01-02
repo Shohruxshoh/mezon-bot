@@ -57,14 +57,14 @@ Botda `/admin` yozing yoki ilovada **Profil → Admin panel** ga kiring.
 
 1. **Testlar va video:** variantlar katakchada ko'rinadi (🟩 ochiq, ⬜ yopiq). Variantni bosing va **Ochish** tugmasi bilan uning testini foydalanuvchilarga oching. Yopiq variantlar faqat adminga 🔒 belgisi bilan ko'rinadi. Har savolga MP4 video yuklang (1 GB gacha). Kerak bo'lsa, to'g'ri javobni shu yerda tuzating.
 2. **Sozlamalar:** kitob narxi va aloqa ma'lumotlari. Obuna yoqilganda bu yerda obuna narxlari va karta raqami ham chiqadi (hozirgi qiymatlar vaqtinchalik: 29 000 / 75 000 / 240 000 so'm, karta `8600 0000 0000 0000`).
-3. **Majburiy obuna:** **Sozlamalar** dagi "Telegram kanal" va "Instagram" maydonlariga sahifalaringizni yozing. "Kanalga obuna majburiy" — **Ha** (standart) yoki **Yo'q**.
+3. **Majburiy obuna:** **Sozlamalar** dagi "Telegram kanal" va "Instagram" maydonlariga sahifalaringizni yozing. "Kanal va Instagram obunasi majburiy" — **Ha** (standart) yoki **Yo'q**.
 4. **Olimpiadalar:** nomi, vaqti (Toshkent vaqti), davomiyligi, savollar soni va boblarni tanlang. "E'lon qilish" belgilansa, hamma foydalanuvchiga bot orqali xabar boradi.
 
 ## Qanday ishlaydi
 
 **Ro'yxatdan o'tish:** ism, familiya, telefon, viloyat. Telefonni "Telegram raqamimni olish" tugmasi bilan bir bosishda olish mumkin.
 
-**Majburiy obuna:** foydalanuvchi Telegram kanalga obuna bo'lmaguncha bot ham, ilova ham faqat "Obuna bo'ling → ✅ Tekshirish" sahifasini ko'rsatadi. Telegram kanal a'zoligi bot orqali haqiqatda tekshiriladi. Obunadan chiqib ketgan foydalanuvchi 10 daqiqa ichida yana to'xtatiladi. Instagram obunasini tekshirishning imkoni yo'q (Instagram buning uchun API bermaydi). Shuning uchun Instagram havolasi faqat ko'rsatiladi. Ilovada "Tekshirish" tugmasi Instagram tugmasi bosilgandan keyingina ishlaydi. Adminlar tekshirilmaydi.
+**Majburiy obuna:** foydalanuvchi Telegram kanalga obuna bo'lib, Instagram tugmasini bosmaguncha bot ham, ilova ham faqat "Obuna bo'ling → ✅ Tekshirish" sahifasini ko'rsatadi. Telegram kanal a'zoligi bot orqali haqiqatda tekshiriladi. Kanaldan chiqib ketgan foydalanuvchi keyingi harakatidayoq to'xtatiladi (Telegram botga xabar qiladi; xabar kelmasa, ko'pi bilan 1 daqiqada). Instagram obunasini tekshirishning imkoni yo'q (Instagram buning uchun API bermaydi). Shuning uchun Instagram tugmasi bosilgani tekshiriladi, server uni eslab qoladi (`users.ig_opened`). Adminlar tekshirilmaydi.
 
 **Test qoidalari:** "Testni boshlash" bosilgach 30 daqiqa ketadi va test tugamaguncha undan chiqib bo'lmaydi. Javob belgilanmaguncha keyingi savolga o'tilmaydi, oldingi savolga qaytib va javobni o'zgartirib bo'lmaydi. Vaqt va javoblar serverda saqlanadi: ilova yopilib qayta ochilsa, o'sha savoldan davom etadi, vaqt to'xtamaydi. Vaqt tugasa test o'zi yakunlanadi, javobsiz savollar xato hisoblanadi. Vaqtni o'zgartirish: `app/routers/tests.py` → `TEST_MINUTES`.
 

@@ -1,9 +1,13 @@
+from contextlib import suppress
+
 from aiogram import BaseMiddleware, F, Router
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (
     CallbackQuery,
+    ChatMemberUpdated,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     KeyboardButton,
@@ -89,22 +93,22 @@ async def get_user(s, tg) -> User:
 FOLLOW_CHECK = "follow_check"
 
 
-def follow_kb(info: dict) -> InlineKeyboardMarkup:
+def follow_kb(info: dict, tg_id: int) -> InlineKeyboardMarkup:
     rows = [[InlineKeyboardButton(text="📢 Telegram kanalga obuna bo'lish", url=info["telegram_url"])]]
     if info["instagram_url"]:
-        rows.append([InlineKeyboardButton(text="📷 Instagram sahifaga obuna bo'lish", url=info["instagram_url"])])
+        rows.append([InlineKeyboardButton(text="📷 Instagram sahifaga obuna bo'lish", url=membership.ig_link(tg_id))])
     rows.append([InlineKeyboardButton(text="✅ Tekshirish", callback_data=FOLLOW_CHECK)])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 FOLLOW_TEXT = (
-    "Botdan foydalanish uchun quyidagi sahifalarimizga obuna bo'ling 👇\n\n"
+    "Botdan foydalanish uchun quyidagi ikkala sahifamizga ham obuna bo'ling 👇\n\n"
     "Obuna bo'lgach, <b>✅ Tekshirish</b> tugmasini bosing."
 )
 
 
 class FollowGate(BaseMiddleware):
-    """Shaxsiy chatda kanalga obuna bo'lmagan foydalanuvchiga faqat obuna xabari chiqadi."""
+    """Shaxsiy chatda obuna bo'lmagan foydalanuvchiga faqat obuna xabari chiqadi."""
 
     async def __call__(self, handler, event, data):
         user, chat = data.get("event_from_user"), data.get("event_chat")
@@ -116,15 +120,16 @@ class FollowGate(BaseMiddleware):
             return await handler(event, data)
         async with Session() as s:
             cfg = await get_settings(s)
-            if await membership.check(user.id, cfg):
-                return await handler(event, data)
-            await get_user(s, user)  # bot_started: keyin xabar yuborish mumkin bo'lsin
+            u = await get_user(s, user)  # bot_started: keyin xabar yuborish mumkin bo'lsin
+            ok = (await membership.check(u, cfg))["ok"]
+        if ok:
+            return await handler(event, data)
         if isinstance(event, CallbackQuery):
-            await event.answer("Avval kanalga obuna bo'ling", show_alert=True)
+            await event.answer("Avval sahifalarimizga obuna bo'ling", show_alert=True)
         elif state := data.get("state"):
             await state.clear()
         await data["bot"].send_message(
-            chat.id, FOLLOW_TEXT, reply_markup=follow_kb(membership.links(cfg)), disable_web_page_preview=True
+            chat.id, FOLLOW_TEXT, reply_markup=follow_kb(membership.links(cfg), user.id), disable_web_page_preview=True
         )
 
 
@@ -132,12 +137,26 @@ router.message.outer_middleware(FollowGate())
 router.callback_query.outer_middleware(FollowGate())
 
 
+@router.chat_member()
+async def member_changed(e: ChatMemberUpdated):
+    """Kanalga kirdi yoki chiqdi: eslab qolingan holat darhol bekor bo'ladi. (Bot kanalda admin bo'lsa keladi.)"""
+    membership.forget(e.new_chat_member.user.id)
+
+
 @router.callback_query(F.data == FOLLOW_CHECK)
 async def follow_check(c: CallbackQuery):
     async with Session() as s:
-        ok = await membership.is_member(s, c.from_user.id, fresh=True)
-    if not ok:
-        await c.answer("Siz hali Telegram kanalga obuna bo'lmagansiz. Obuna bo'lib, qayta bosing.", show_alert=True)
+        cfg = await get_settings(s)
+        st = await membership.check(await get_user(s, c.from_user), cfg, fresh=True)
+    if not st["ok"]:
+        if not st["telegram"]:
+            text = "Siz hali Telegram kanalga obuna bo'lmagansiz. Obuna bo'lib, qayta bosing."
+        else:
+            text = "Instagram sahifamizga ham obuna bo'ling: «📷 Instagram» tugmasini bosing, keyin qayta tekshiring."
+        await c.answer(text, show_alert=True)
+        if isinstance(c.message, Message):  # eski xabardagi Instagram havolasi bosilganini bildirmaydi: yangilaymiz
+            with suppress(TelegramBadRequest):  # tugmalar allaqachon yangi
+                await c.message.edit_reply_markup(reply_markup=follow_kb(membership.links(cfg), c.from_user.id))
         return
     await c.answer("Rahmat! ✅")
     if isinstance(c.message, Message):  # 48 soatdan eski xabarni tahrirlab bo'lmaydi

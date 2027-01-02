@@ -23,6 +23,7 @@ class User(Base):
     phone: Mapped[str | None] = mapped_column(String(32))
     region: Mapped[str | None] = mapped_column(String(64))
     bot_started: Mapped[bool] = mapped_column(Boolean, default=False)  # botga xabar yuborish mumkinmi
+    ig_opened: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # Instagram tugmasini bosgan
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     @property

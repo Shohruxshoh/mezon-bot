@@ -436,14 +436,29 @@ def test_follow_gate(c, monkeypatch):
     assert c.post("/api/me/follow-check", headers=H(2)).json()["ok"] is False
     assert c.get("/api/chapters", headers=ADMIN).status_code == 200  # admin tekshirilmaydi
 
+    # kanalga a'zo, lekin Instagram tugmasi hali bosilmagan
     status["v"] = "member"
+    assert c.post("/api/me/follow-check", headers=H(2)).json() == {"ok": False, "telegram": True, "instagram": False}
+    assert c.get("/api/chapters", headers=H(2)).status_code == 403
+    assert c.post("/api/me/instagram", headers=H(2)).status_code == 200
     assert c.post("/api/me/follow-check", headers=H(2)).json()["ok"] is True
     assert c.get("/api/chapters", headers=H(2)).status_code == 200
 
-    # kanaldan chiqsa: kesh tugagach yana bloklanadi
+    # kanaldan chiqsa: Telegram botga xabar qiladi va darhol bloklanadi
+    import asyncio
+
+    from app.bot.handlers import member_changed, router
+
+    assert "chat_member" in router.resolve_used_update_types()
     status["v"] = "left"
-    membership._ok_until.clear()
+    asyncio.run(member_changed(SimpleNamespace(new_chat_member=SimpleNamespace(user=SimpleNamespace(id=2)))))
     assert c.get("/api/chapters", headers=H(2)).status_code == 403
+
+    # xabar kelmasa ham: ilova qayta ochilganda darhol, ochiq turganda ko'pi bilan bir daqiqada
+    membership._ok_until[2] = float("inf")
+    assert c.get("/api/me", headers=H(2)).json()["follow"]["ok"] is False
+    assert c.get("/api/chapters", headers=H(2)).status_code == 403
+    assert membership.TTL <= 60
 
     # bot kanalda admin bo'lmasa — hamma bloklanib qolmaydi
     status["v"] = "error"
@@ -456,6 +471,65 @@ def test_follow_gate(c, monkeypatch):
     assert c.put("/api/admin/settings", headers=ADMIN, json={"require_follow": "x"}).status_code == 422
     c.put("/api/admin/settings", headers=ADMIN, json={"require_follow": "1"})
     membership._ok_until.clear()
+
+
+def test_follow_bot_instagram(c, monkeypatch):
+    """Botdagi "Tekshirish": Instagram tugmasi bosilmaguncha o'tkazmaydi, havola bosilganini server belgilaydi."""
+    import asyncio
+    from types import SimpleNamespace
+
+    from app.bot import handlers
+    from app.services import membership
+
+    class FakeBot:
+        sent = []
+
+        async def get_chat_member(self, chat_id, user_id):
+            return SimpleNamespace(status="member")
+
+        async def send_message(self, *a, **k):
+            self.sent.append((a, k))
+
+    bot = FakeBot()
+    monkeypatch.setattr(membership, "bot", bot)
+    tg = SimpleNamespace(id=900, username="yangi", full_name="Yangi", first_name="Yangi")
+    answers = []
+
+    async def answer(text, show_alert=False):
+        answers.append((text, show_alert))
+
+    def press():
+        asyncio.run(handlers.follow_check(SimpleNamespace(from_user=tg, message=None, bot=bot, answer=answer)))
+
+    press()
+    assert "Instagram" in answers[-1][0] and answers[-1][1] and not bot.sent
+
+    kb = handlers.follow_kb({"telegram_url": "https://t.me/x", "instagram_url": "https://www.instagram.com/x/"}, 900)
+    path = "/ig/" + kb.inline_keyboard[1][0].url.rsplit("/ig/", 1)[1]
+    r = c.get(path[:-1] + ("0" if path[-1] != "0" else "1"), follow_redirects=False)  # soxta belgi hisobga olinmaydi
+    assert r.status_code == 302
+    press()
+    assert not bot.sent
+    r = c.get(path, follow_redirects=False)
+    assert r.status_code == 302 and r.headers["location"] == "https://www.instagram.com/mezon_kitoblari/"
+    press()
+    assert "Rahmat" in answers[-1][0] and bot.sent
+    membership._ok_until.clear()
+
+
+def test_ig_column_added_to_old_db(tmp_path):
+    """Serverdagi bazaga ustun qo'shiladi, foydalanuvchilar saqlanadi."""
+    from sqlalchemy import create_engine, text
+
+    from app.db import _add_missing_columns
+    from app.models import Base
+
+    with create_engine(f"sqlite:///{(tmp_path / 'u.db').as_posix()}").begin() as conn:
+        Base.metadata.create_all(conn)
+        conn.execute(text("ALTER TABLE users DROP COLUMN ig_opened"))
+        conn.execute(text("INSERT INTO users (tg_id, bot_started, created_at) VALUES (5, 1, '2026-01-01')"))
+        _add_missing_columns(conn)
+        assert conn.execute(text("SELECT tg_id, ig_opened FROM users")).all() == [(5, 0)]
 
 
 def test_follow_status(c, monkeypatch):

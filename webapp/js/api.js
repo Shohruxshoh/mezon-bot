@@ -20,7 +20,7 @@ function headers(extra = {}) {
 }
 
 export async function api(path, { method = "GET", body, form } = {}) {
-  const opts = { method, headers: headers() };
+  const opts = { method, headers: headers(), keepalive: method === "POST" && !form && body === undefined };
   if (form) opts.body = form;
   else if (body !== undefined) {
     opts.headers["Content-Type"] = "application/json";

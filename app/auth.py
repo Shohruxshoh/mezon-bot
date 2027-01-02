@@ -71,12 +71,12 @@ def is_admin(user: User) -> bool:
     return user.tg_id in settings.admin_ids
 
 
-FOLLOW_REQUIRED = "Avval MEZON Telegram kanaliga obuna bo'ling"
+FOLLOW_REQUIRED = "Avval MEZON Telegram kanali va Instagram sahifasiga obuna bo'ling"  # ilova "kanal" so'zini qidiradi
 
 
 async def follower_user(user: User = Depends(current_user), s: AsyncSession = Depends(get_session)) -> User:
-    """Majburiy kanal obunasi (admin sozlamasida yoqilgan bo'lsa)."""
-    if not await membership.is_member(s, user.tg_id):
+    """Majburiy obuna (admin sozlamasida yoqilgan bo'lsa)."""
+    if not (await membership.status(s, user))["ok"]:
         raise HTTPException(403, FOLLOW_REQUIRED)
     return user
 

@@ -7,13 +7,15 @@ from html import escape
 
 from aiogram.types import BotCommand, MenuButtonWebApp, WebAppInfo
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import update
 
 from .bot.core import bot, dp, info, webapp_url
 from .bot.handlers import router as bot_router
 from .config import ROOT, settings
 from .db import Session, get_settings, init_db
+from .models import User
 from .routers import admin, olympiads, sales, tests, users, videos
 from .services import jobs, membership, video_opt
 from .services.membership import handle
@@ -107,6 +109,18 @@ async def privacy():
     }.items():
         html = html.replace("{{" + k + "}}", escape(v))
     return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/ig/{token}")
+async def open_instagram(token: str):
+    """Botdagi Instagram tugmasi: kim bosganini belgilab, sahifaga yo'naltiradi."""
+    tg_id = membership.ig_token_user(token)
+    async with Session() as s:
+        if tg_id is not None:
+            await s.execute(update(User).where(User.tg_id == tg_id).values(ig_opened=True))
+            await s.commit()
+        url = membership.links(await get_settings(s))["instagram_url"]
+    return RedirectResponse(url or "/", 302, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/health")
