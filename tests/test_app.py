@@ -550,3 +550,27 @@ def test_docker_image_has_seed():
     root = Path(__file__).parents[1]
     assert "COPY seed/variants.json ./seed/variants.json" in (root / "Dockerfile").read_text(encoding="utf-8")
     assert "seed" not in (root / ".dockerignore").read_text(encoding="utf-8").split()
+
+
+def test_admin_stats_video_count_ignores_archive(c):
+    """Arxivdagi eski test videolari "savolga video yuklangan" soniga qo'shilmaydi."""
+    import asyncio
+
+    from app.db import Session
+    from app.models import ARCHIVE_OFFSET, Chapter, Question, Video
+
+    before = c.get("/api/admin/stats", headers=ADMIN).json()
+    assert before["questions"] == 300
+
+    async def run():
+        async with Session() as s:
+            v = Video(path="videos/eski.mp4", size=1, optimized=True)
+            s.add(v)
+            await s.flush()
+            s.add(Chapter(num=ARCHIVE_OFFSET + 77, title="Eski", page=0,
+                          questions=[Question(num=1, image="x.png", answer="a", video_id=v.id)]))
+            await s.commit()
+
+    asyncio.run(run())
+    after = c.get("/api/admin/stats", headers=ADMIN).json()
+    assert (after["videos"], after["questions"]) == (before["videos"], 300)

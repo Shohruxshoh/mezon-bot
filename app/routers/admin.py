@@ -65,7 +65,14 @@ async def stats(s: AsyncSession = Depends(get_session)):
         ),
         "attempts": await count(select(func.count()).select_from(Attempt).where(Attempt.finished_at.isnot(None))),
         "video_views_month": await count(select(func.count()).select_from(VideoView).where(VideoView.month == month_key())),
-        "videos": await count(select(func.count()).select_from(Question).where(Question.video_id.isnot(None))),
+        # arxivdagi eski kitob testlari hisobga olinmaydi
+        "videos": await count(
+            select(func.count()).select_from(Question).join(Chapter, Chapter.id == Question.chapter_id)
+            .where(Question.video_id.isnot(None), Chapter.active())
+        ),
+        "questions": await count(
+            select(func.count()).select_from(Question).join(Chapter, Chapter.id == Question.chapter_id).where(Chapter.active())
+        ),
         "regions": [{"region": r, "count": c} for r, c in by_region],
     }
 

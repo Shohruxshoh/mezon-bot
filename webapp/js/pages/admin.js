@@ -48,7 +48,7 @@ async function stats(el) {
       <div class="stat"><b>${s.subs_active}</b><span>faol obunachi</span></div>` : ""}
       <div class="stat"><b>${s.attempts}</b><span>yechilgan test</span></div>
       <div class="stat"><b>${s.video_views_month}</b><span>video ko'rish (shu oy)</span></div>
-      <div class="stat"><b>${s.videos} / 250</b><span>savolga video yuklangan</span></div>
+      <div class="stat"><b>${s.videos} / ${s.questions}</b><span>savolga video yuklangan</span></div>
     </div>
     <div class="section"><h3>Viloyatlar</h3></div>
     <div class="card" style="padding:6px 14px">${s.regions
