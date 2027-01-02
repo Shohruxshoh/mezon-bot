@@ -18,7 +18,7 @@ export async function renderList(el) {
   }
   el.innerHTML = `
     <h1 class="page-title">Testlar</h1>
-    <p class="sub">Har variantda 10 ta aralash savol. Keyingi variant oldingisida kamida 70% to'plaganingizda ochiladi. Yechib bo'lgach, har bir savolning video yechimini ko'rasiz.</p>
+    <p class="sub">Har variantda 10 ta aralash savol. Keyingi variant oldingisida kamida 70% to'plaganingizda ochiladi. Yechib bo'lgach, video yechimlarni ko'rasiz.</p>
     ${admin ? `<div class="card small" style="background:#eef4fb">⚙️ Admin: ${open} ta variant ochiq, ${chapters.length - open} ta yopiq (🔒 — faqat sizga ko'rinadi). <a href="#/admin/questions">Boshqarish ›</a></div>` : ""}
     <div class="card row mt" style="padding:12px 14px">
       <div class="grow"><b>${done} / ${chapters.length}</b> variant yechildi

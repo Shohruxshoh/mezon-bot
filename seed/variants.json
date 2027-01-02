@@ -1678,5 +1678,6725 @@
     "answer": "a"
    }
   ]
+ },
+ {
+  "num": 31,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v31_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v31_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v31_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v31_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v31_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v31_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v31_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v31_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v31_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v31_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 32,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v32_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v32_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v32_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v32_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v32_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v32_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v32_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v32_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v32_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v32_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 33,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v33_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v33_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v33_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v33_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v33_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v33_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v33_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v33_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v33_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v33_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 34,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v34_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v34_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v34_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v34_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v34_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v34_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v34_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v34_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v34_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v34_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 35,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v35_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v35_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v35_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v35_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v35_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v35_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v35_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v35_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v35_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v35_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 36,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v36_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v36_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v36_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v36_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v36_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v36_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v36_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v36_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v36_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v36_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 37,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v37_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v37_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v37_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v37_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v37_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v37_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v37_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v37_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v37_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v37_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 38,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v38_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v38_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v38_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v38_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v38_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v38_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v38_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v38_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v38_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v38_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 39,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v39_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v39_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v39_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v39_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v39_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v39_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v39_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v39_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v39_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v39_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 40,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v40_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v40_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v40_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v40_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v40_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v40_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v40_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v40_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v40_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v40_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 41,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v41_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v41_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v41_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v41_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v41_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v41_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v41_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v41_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v41_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v41_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 42,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v42_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v42_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v42_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v42_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v42_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v42_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v42_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v42_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v42_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v42_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 43,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v43_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v43_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v43_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v43_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v43_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v43_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v43_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v43_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v43_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v43_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 44,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v44_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v44_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v44_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v44_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v44_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v44_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v44_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v44_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v44_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v44_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 45,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v45_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v45_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v45_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v45_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v45_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v45_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v45_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v45_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v45_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v45_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 46,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v46_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v46_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v46_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v46_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v46_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v46_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v46_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v46_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v46_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v46_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 47,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v47_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v47_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v47_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v47_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v47_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v47_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v47_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v47_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v47_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v47_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 48,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v48_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v48_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v48_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v48_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v48_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v48_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v48_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v48_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v48_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v48_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 49,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v49_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v49_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v49_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v49_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v49_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v49_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v49_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v49_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v49_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v49_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 50,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v50_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v50_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v50_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v50_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v50_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v50_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v50_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v50_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v50_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v50_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 51,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v51_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v51_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v51_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v51_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v51_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v51_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v51_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v51_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v51_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v51_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 52,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v52_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v52_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v52_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v52_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v52_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v52_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v52_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v52_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v52_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v52_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 53,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v53_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v53_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v53_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v53_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v53_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v53_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v53_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v53_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v53_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v53_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 54,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v54_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v54_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v54_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v54_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v54_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v54_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v54_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v54_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v54_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v54_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 55,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v55_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v55_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v55_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v55_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v55_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v55_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v55_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v55_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v55_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v55_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 56,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v56_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v56_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v56_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v56_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v56_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v56_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v56_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v56_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v56_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v56_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 57,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v57_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v57_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v57_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v57_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v57_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v57_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v57_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v57_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v57_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v57_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 58,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v58_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v58_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v58_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v58_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v58_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v58_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v58_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v58_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v58_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v58_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 59,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v59_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v59_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v59_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v59_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v59_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v59_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v59_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v59_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v59_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v59_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 60,
+  "title": "Aralash test (6–10-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v60_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v60_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v60_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v60_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v60_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v60_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v60_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v60_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v60_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v60_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 61,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v61_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v61_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v61_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v61_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v61_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v61_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v61_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v61_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v61_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v61_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 62,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v62_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v62_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v62_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v62_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v62_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v62_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v62_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v62_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v62_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v62_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 63,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v63_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v63_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v63_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v63_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v63_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v63_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v63_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v63_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v63_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v63_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 64,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v64_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v64_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v64_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v64_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v64_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v64_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v64_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v64_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v64_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v64_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 65,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v65_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v65_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v65_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v65_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v65_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v65_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v65_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v65_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v65_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v65_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 66,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v66_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v66_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v66_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v66_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v66_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v66_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v66_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v66_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v66_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v66_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 67,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v67_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v67_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v67_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v67_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v67_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v67_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v67_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v67_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v67_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v67_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 68,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v68_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v68_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v68_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v68_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v68_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v68_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v68_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v68_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v68_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v68_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 69,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v69_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v69_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v69_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v69_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v69_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v69_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v69_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v69_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v69_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v69_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 70,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v70_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v70_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v70_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v70_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v70_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v70_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v70_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v70_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v70_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v70_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 71,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v71_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v71_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v71_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v71_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v71_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v71_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v71_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v71_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v71_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v71_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 72,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v72_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v72_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v72_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v72_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v72_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v72_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v72_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v72_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v72_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v72_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 73,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v73_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v73_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v73_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v73_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v73_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v73_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v73_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v73_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v73_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v73_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 74,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v74_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v74_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v74_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v74_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v74_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v74_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v74_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v74_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v74_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v74_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 75,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v75_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v75_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v75_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v75_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v75_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v75_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v75_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v75_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v75_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v75_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 76,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v76_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v76_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v76_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v76_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v76_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v76_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v76_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v76_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v76_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v76_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 77,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v77_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v77_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v77_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v77_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v77_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v77_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v77_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v77_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v77_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v77_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 78,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v78_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v78_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v78_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v78_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v78_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v78_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v78_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v78_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v78_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v78_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 79,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v79_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v79_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v79_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v79_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v79_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v79_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v79_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v79_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v79_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v79_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 80,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v80_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v80_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v80_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v80_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v80_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v80_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v80_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v80_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v80_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v80_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 81,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v81_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v81_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v81_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v81_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v81_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v81_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v81_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v81_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v81_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v81_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 82,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v82_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v82_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v82_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v82_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v82_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v82_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v82_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v82_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v82_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v82_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 83,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v83_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v83_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v83_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v83_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v83_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v83_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v83_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v83_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v83_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v83_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 84,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v84_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v84_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v84_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v84_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v84_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v84_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v84_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v84_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v84_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v84_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 85,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v85_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v85_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v85_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v85_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v85_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v85_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v85_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v85_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v85_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v85_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 86,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v86_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v86_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v86_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v86_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v86_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v86_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v86_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v86_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v86_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v86_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 87,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v87_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v87_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v87_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v87_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v87_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v87_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v87_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v87_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v87_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v87_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 88,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v88_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v88_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v88_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v88_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v88_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v88_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v88_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v88_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v88_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v88_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 89,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v89_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v89_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v89_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v89_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v89_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v89_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v89_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v89_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v89_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v89_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 90,
+  "title": "Aralash test (11–15-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v90_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v90_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v90_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v90_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v90_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v90_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v90_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v90_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v90_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v90_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 91,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v91_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v91_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v91_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v91_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v91_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v91_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v91_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v91_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v91_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v91_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 92,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v92_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v92_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v92_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v92_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v92_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v92_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v92_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v92_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v92_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v92_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 93,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v93_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v93_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v93_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v93_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v93_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v93_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v93_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v93_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v93_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v93_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 94,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v94_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v94_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v94_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v94_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v94_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v94_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v94_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v94_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v94_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v94_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 95,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v95_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v95_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v95_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v95_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v95_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v95_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v95_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v95_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v95_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v95_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 96,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v96_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v96_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v96_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v96_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v96_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v96_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v96_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v96_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v96_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v96_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 97,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v97_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v97_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v97_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v97_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v97_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v97_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v97_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v97_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v97_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v97_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 98,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v98_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v98_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v98_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v98_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v98_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v98_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v98_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v98_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v98_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v98_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 99,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v99_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v99_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v99_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v99_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v99_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v99_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v99_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v99_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v99_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v99_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 100,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v100_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v100_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v100_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v100_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v100_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v100_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v100_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v100_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v100_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v100_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 101,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v101_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v101_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v101_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v101_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v101_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v101_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v101_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v101_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v101_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v101_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 102,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v102_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v102_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v102_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v102_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v102_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v102_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v102_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v102_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v102_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v102_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 103,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v103_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v103_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v103_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v103_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v103_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v103_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v103_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v103_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v103_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v103_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 104,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v104_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v104_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v104_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v104_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v104_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v104_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v104_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v104_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v104_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v104_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 105,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v105_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v105_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v105_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v105_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v105_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v105_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v105_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v105_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v105_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v105_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 106,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v106_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v106_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v106_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v106_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v106_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v106_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v106_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v106_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v106_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v106_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 107,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v107_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v107_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v107_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v107_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v107_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v107_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v107_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v107_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v107_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v107_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 108,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v108_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v108_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v108_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v108_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v108_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v108_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v108_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v108_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v108_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v108_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 109,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v109_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v109_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v109_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v109_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v109_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v109_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v109_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v109_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v109_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v109_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 110,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v110_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v110_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v110_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v110_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v110_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v110_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v110_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v110_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v110_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v110_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 111,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v111_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v111_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v111_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v111_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v111_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v111_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v111_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v111_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v111_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v111_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 112,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v112_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v112_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v112_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v112_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v112_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v112_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v112_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v112_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v112_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v112_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 113,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v113_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v113_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v113_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v113_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v113_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v113_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v113_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v113_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v113_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v113_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 114,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v114_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v114_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v114_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v114_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v114_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v114_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v114_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v114_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v114_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v114_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 115,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v115_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v115_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v115_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v115_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v115_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v115_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v115_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v115_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v115_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v115_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 116,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v116_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v116_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v116_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v116_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v116_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v116_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v116_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v116_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v116_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v116_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 117,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v117_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v117_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v117_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v117_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v117_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v117_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v117_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v117_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v117_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v117_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 118,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v118_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v118_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v118_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v118_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v118_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v118_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v118_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v118_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v118_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v118_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 119,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v119_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v119_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v119_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v119_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v119_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v119_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v119_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v119_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v119_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v119_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 120,
+  "title": "Aralash test (16–20-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v120_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v120_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v120_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v120_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v120_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v120_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v120_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v120_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v120_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v120_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 121,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v121_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v121_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v121_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v121_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v121_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v121_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v121_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v121_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v121_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v121_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 122,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v122_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v122_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v122_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v122_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v122_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v122_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v122_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v122_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v122_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v122_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 123,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v123_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v123_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v123_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v123_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v123_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v123_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v123_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v123_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v123_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v123_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 124,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v124_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v124_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v124_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v124_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v124_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v124_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v124_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v124_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v124_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v124_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 125,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v125_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v125_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v125_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v125_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v125_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v125_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v125_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v125_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v125_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v125_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 126,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v126_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v126_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v126_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v126_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v126_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v126_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v126_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v126_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v126_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v126_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 127,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v127_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v127_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v127_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v127_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v127_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v127_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v127_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v127_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v127_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v127_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 128,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v128_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v128_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v128_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v128_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v128_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v128_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v128_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v128_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v128_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v128_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 129,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v129_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v129_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v129_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v129_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v129_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v129_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v129_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v129_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v129_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v129_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 130,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v130_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v130_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v130_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v130_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v130_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v130_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v130_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v130_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v130_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v130_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 131,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v131_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v131_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v131_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v131_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v131_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v131_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v131_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v131_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v131_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v131_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 132,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v132_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v132_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v132_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v132_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v132_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v132_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v132_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v132_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v132_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v132_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 133,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v133_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v133_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v133_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v133_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v133_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v133_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v133_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v133_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v133_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v133_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 134,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v134_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v134_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v134_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v134_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v134_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v134_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v134_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v134_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v134_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v134_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 135,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v135_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v135_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v135_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v135_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v135_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v135_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v135_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v135_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v135_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v135_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 136,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v136_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v136_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v136_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v136_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v136_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v136_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v136_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v136_q08.png",
+    "answer": "d"
+   },
+   {
+    "num": 9,
+    "image": "questions/v136_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v136_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 137,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v137_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v137_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v137_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v137_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v137_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v137_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v137_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v137_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v137_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v137_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 138,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v138_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v138_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v138_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v138_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v138_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v138_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v138_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v138_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v138_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v138_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 139,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v139_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v139_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v139_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v139_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v139_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v139_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v139_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v139_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v139_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v139_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 140,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v140_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v140_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v140_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v140_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v140_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v140_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v140_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v140_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v140_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v140_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 141,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v141_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v141_q02.png",
+    "answer": "b"
+   },
+   {
+    "num": 3,
+    "image": "questions/v141_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v141_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v141_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v141_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v141_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v141_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v141_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v141_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 142,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v142_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v142_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v142_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v142_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v142_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v142_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v142_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v142_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v142_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v142_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 143,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v143_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v143_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v143_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v143_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v143_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v143_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v143_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v143_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v143_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v143_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 144,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v144_q01.png",
+    "answer": "d"
+   },
+   {
+    "num": 2,
+    "image": "questions/v144_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v144_q03.png",
+    "answer": "a"
+   },
+   {
+    "num": 4,
+    "image": "questions/v144_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v144_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v144_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v144_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v144_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v144_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v144_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 145,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v145_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v145_q02.png",
+    "answer": "a"
+   },
+   {
+    "num": 3,
+    "image": "questions/v145_q03.png",
+    "answer": "b"
+   },
+   {
+    "num": 4,
+    "image": "questions/v145_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v145_q05.png",
+    "answer": "c"
+   },
+   {
+    "num": 6,
+    "image": "questions/v145_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v145_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v145_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v145_q09.png",
+    "answer": "b"
+   },
+   {
+    "num": 10,
+    "image": "questions/v145_q10.png",
+    "answer": "c"
+   }
+  ]
+ },
+ {
+  "num": 146,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v146_q01.png",
+    "answer": "c"
+   },
+   {
+    "num": 2,
+    "image": "questions/v146_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v146_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v146_q04.png",
+    "answer": "c"
+   },
+   {
+    "num": 5,
+    "image": "questions/v146_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v146_q06.png",
+    "answer": "c"
+   },
+   {
+    "num": 7,
+    "image": "questions/v146_q07.png",
+    "answer": "b"
+   },
+   {
+    "num": 8,
+    "image": "questions/v146_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v146_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v146_q10.png",
+    "answer": "d"
+   }
+  ]
+ },
+ {
+  "num": 147,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v147_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v147_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v147_q03.png",
+    "answer": "c"
+   },
+   {
+    "num": 4,
+    "image": "questions/v147_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v147_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v147_q06.png",
+    "answer": "b"
+   },
+   {
+    "num": 7,
+    "image": "questions/v147_q07.png",
+    "answer": "a"
+   },
+   {
+    "num": 8,
+    "image": "questions/v147_q08.png",
+    "answer": "b"
+   },
+   {
+    "num": 9,
+    "image": "questions/v147_q09.png",
+    "answer": "a"
+   },
+   {
+    "num": 10,
+    "image": "questions/v147_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 148,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v148_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v148_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v148_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v148_q04.png",
+    "answer": "a"
+   },
+   {
+    "num": 5,
+    "image": "questions/v148_q05.png",
+    "answer": "d"
+   },
+   {
+    "num": 6,
+    "image": "questions/v148_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v148_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v148_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v148_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v148_q10.png",
+    "answer": "b"
+   }
+  ]
+ },
+ {
+  "num": 149,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v149_q01.png",
+    "answer": "a"
+   },
+   {
+    "num": 2,
+    "image": "questions/v149_q02.png",
+    "answer": "c"
+   },
+   {
+    "num": 3,
+    "image": "questions/v149_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v149_q04.png",
+    "answer": "b"
+   },
+   {
+    "num": 5,
+    "image": "questions/v149_q05.png",
+    "answer": "b"
+   },
+   {
+    "num": 6,
+    "image": "questions/v149_q06.png",
+    "answer": "d"
+   },
+   {
+    "num": 7,
+    "image": "questions/v149_q07.png",
+    "answer": "c"
+   },
+   {
+    "num": 8,
+    "image": "questions/v149_q08.png",
+    "answer": "a"
+   },
+   {
+    "num": 9,
+    "image": "questions/v149_q09.png",
+    "answer": "c"
+   },
+   {
+    "num": 10,
+    "image": "questions/v149_q10.png",
+    "answer": "a"
+   }
+  ]
+ },
+ {
+  "num": 150,
+  "title": "Aralash test (21–25-boblar)",
+  "questions": [
+   {
+    "num": 1,
+    "image": "questions/v150_q01.png",
+    "answer": "b"
+   },
+   {
+    "num": 2,
+    "image": "questions/v150_q02.png",
+    "answer": "d"
+   },
+   {
+    "num": 3,
+    "image": "questions/v150_q03.png",
+    "answer": "d"
+   },
+   {
+    "num": 4,
+    "image": "questions/v150_q04.png",
+    "answer": "d"
+   },
+   {
+    "num": 5,
+    "image": "questions/v150_q05.png",
+    "answer": "a"
+   },
+   {
+    "num": 6,
+    "image": "questions/v150_q06.png",
+    "answer": "a"
+   },
+   {
+    "num": 7,
+    "image": "questions/v150_q07.png",
+    "answer": "d"
+   },
+   {
+    "num": 8,
+    "image": "questions/v150_q08.png",
+    "answer": "c"
+   },
+   {
+    "num": 9,
+    "image": "questions/v150_q09.png",
+    "answer": "d"
+   },
+   {
+    "num": 10,
+    "image": "questions/v150_q10.png",
+    "answer": "b"
+   }
+  ]
  }
 ]

@@ -43,23 +43,32 @@ def _add_missing_columns(conn) -> None:
 
 
 async def seed(s: AsyncSession) -> None:
-    """Sozlamalar va 30 ta aralash variantni (seed/variants.json, 300 savol) yuklaydi. Variantlar bir marta
-    yuklanadi, boshida yopiq. Bazada eski kitob testlari bo'lsa, ular arxivlanadi: raqami +100, yopiq.
+    """Sozlamalar va aralash variantlarni (seed/variants.json, har birida 10 savol) yuklaydi. Har variant bir marta
+    yuklanadi, boshida yopiq; borlariga tegilmaydi. Bazada eski kitob testlari bo'lsa, ular arxivlanadi: raqami +1000, yopiq.
     Yozuvlar o'chirilmaydi — o'tgan olimpiadalar natijalari o'sha savollarga bog'langan."""
     for k, v in DEFAULT_SETTINGS.items():
         if await s.get(Setting, k) is None:
             s.add(Setting(key=k, value=v))
     path = ROOT / "seed" / "variants.json"
-    if await s.get(Setting, "variants_loaded") is None:
-        if not path.exists():  # jim o'tib ketmasin: eski testlar bilan ishga tushib qolardi
-            raise RuntimeError(f"Variantlar fayli topilmadi: {path}")
-        for c in (await s.execute(select(Chapter))).scalars().all():
+    if not path.exists():  # jim o'tib ketmasin: variantlarsiz yoki eski testlar bilan ishga tushib qolardi
+        raise RuntimeError(f"Variantlar fayli topilmadi: {path}")
+    chapters = (await s.execute(select(Chapter))).scalars().all()
+    if await s.get(Setting, "variants_loaded") is None:  # birinchi marta: bazadagi hamma test — eski kitob testlari
+        for c in chapters:
             c.num += ARCHIVE_OFFSET
             c.published = False
-        await s.flush()
-        for v in json.loads(path.read_text(encoding="utf-8")):
-            s.add(Chapter(num=v["num"], title=v["title"], page=0, questions=[Question(**q) for q in v["questions"]]))
         s.add(Setting(key="variants_loaded", value="1"))
+    elif await s.get(Setting, "archive_1000") is None:  # arxiv avval 101–125 raqamda edi, endi u yerda yangi variantlar
+        for c in chapters:
+            if 100 < c.num <= 200:
+                c.num += ARCHIVE_OFFSET - 100
+    if await s.get(Setting, "archive_1000") is None:
+        s.add(Setting(key="archive_1000", value="1"))
+    await s.flush()
+    have = {c.num for c in chapters}
+    for v in json.loads(path.read_text(encoding="utf-8")):
+        if v["num"] not in have:
+            s.add(Chapter(num=v["num"], title=v["title"], page=0, questions=[Question(**q) for q in v["questions"]]))
     await s.commit()
 
 

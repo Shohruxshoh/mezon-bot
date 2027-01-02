@@ -76,7 +76,7 @@ def test_requires_auth_and_registration(c):
 
 def test_seeded_questions(c):
     ch = c.get("/api/chapters", headers=ADMIN).json()  # admin yopiq boblarni ham ko'radi
-    assert len(ch) == 30 and sum(x["questions"] for x in ch) == 300
+    assert len(ch) == 150 and sum(x["questions"] for x in ch) == 1500
 
 
 def test_variants(c):
@@ -84,7 +84,7 @@ def test_variants(c):
 
     seed = json.loads((ROOT / "seed" / "variants.json").read_text(encoding="utf-8"))
     ch = c.get("/api/chapters", headers=ADMIN).json()
-    assert [x["num"] for x in ch] == [*range(1, 31)]
+    assert [x["num"] for x in ch] == [*range(1, 151)]
     assert all(x["questions"] == 10 and not x["published"] for x in ch)
     assert all((ROOT / "media" / q["image"]).is_file() for v in seed for q in v["questions"])
     key = "".join(q["answer"] for q in seed[2]["questions"])
@@ -118,8 +118,51 @@ def test_variants_keep_old_data(tmp_path):
                 await seed(s)
         async with S() as s:
             old = await s.get(Chapter, (await s.get(Attempt, 1)).chapter_id)
-            assert (old.num, old.title, old.published) == (101, "Bob 1", False)
-            assert (await s.execute(select(func.count()).select_from(Chapter))).scalar_one() == 55
+            assert (old.num, old.title, old.published) == (1001, "Bob 1", False)
+            assert (await s.execute(select(func.count()).select_from(Chapter))).scalar_one() == 175
+        await eng.dispose()
+
+    asyncio.run(run())
+
+
+def test_new_variants_added_to_running_db(tmp_path):
+    """Serverdagi holat: 30 variant ishlayapti, arxiv 101–125 raqamda. Yangilanishda arxiv 1001–1025 ga o'tadi,
+    31–150 qo'shiladi, mavjud variantlarning ochiqligi, videosi va natijalari o'zgarmaydi."""
+    import asyncio
+
+    from sqlalchemy import select
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+    from app.db import seed
+    from app.models import Attempt, Base, Chapter, Question, Setting, User, Video
+
+    async def run():
+        eng = create_async_engine(f"sqlite+aiosqlite:///{(tmp_path / 'live.db').as_posix()}")
+        async with eng.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        S = async_sessionmaker(eng, expire_on_commit=False)
+        async with S() as s:
+            s.add(Video(id=1, path="v.mp4", size=1))
+            for n in [*range(101, 126), *range(1, 31)]:
+                q = Question(num=1, image=f"{n}", answer="a", video_id=1 if n <= 30 else None)
+                s.add(Chapter(num=n, title=f"T{n}", page=0, published=n <= 30, questions=[q]))
+            s.add(Setting(key="variants_loaded", value="1"))
+            s.add(User(tg_id=1))
+            await s.flush()
+            ids = {c.num: c.id for c in (await s.execute(select(Chapter))).scalars()}
+            s.add(Attempt(user_id=1, chapter_id=ids[1], question_ids=[1], answers={"1": "a"}, score=1, total=1))
+            await s.commit()
+        for _ in range(2):
+            async with S() as s:
+                await seed(s)
+        async with S() as s:
+            ch = {c.num: c for c in (await s.execute(select(Chapter))).scalars()}
+            assert sorted(ch) == [*range(1, 151), *range(1001, 1026)]
+            assert all(ch[n].id == ids[n] and ch[n].published and ch[n].title == f"T{n}" for n in range(1, 31))
+            assert all(ch[n + 900].id == ids[n] and not ch[n + 900].published for n in range(101, 126))
+            assert all(not ch[n].published and ch[n].title.startswith("Aralash test (") for n in range(31, 151))
+            qs = (await s.execute(select(Question))).scalars().all()
+            assert sum(q.video_id == 1 for q in qs) == 30 and len(qs) == 55 + 1200
         await eng.dispose()
 
     asyncio.run(run())
@@ -515,7 +558,7 @@ def test_privacy_page(c):
 
 
 def test_archived_tests_hidden(c):
-    """Eski kitob testlari (101+) hech qayerda ko'rinmaydi, reytingga ham kirmaydi."""
+    """Eski kitob testlari (1001+) hech qayerda ko'rinmaydi, reytingga ham kirmaydi."""
     import asyncio
 
     from app.db import Session
@@ -526,7 +569,7 @@ def test_archived_tests_hidden(c):
 
     async def add():
         async with Session() as s:
-            ch = Chapter(num=101, title="Eski", published=True, questions=[Question(num=1, image="x", answer="a", video_id=vid)])
+            ch = Chapter(num=1001, title="Eski", published=True, questions=[Question(num=1, image="x", answer="a", video_id=vid)])
             s.add(ch)
             await s.flush()
             u = (await s.execute(select(User).where(User.tg_id == 2))).scalar_one()
@@ -535,14 +578,14 @@ def test_archived_tests_hidden(c):
 
     asyncio.run(add())
     for h in (ADMIN, H(2)):
-        assert 101 not in [x["num"] for x in c.get("/api/chapters", headers=h).json()]
-        assert 101 not in [x["chapter"] for x in c.get("/api/videos", headers=h).json()["chapters"]]
-        assert c.post("/api/chapters/101/start", headers=h).status_code == 404
-    assert 101 not in [x["num"] for x in c.get("/api/admin/chapters", headers=ADMIN).json()]
-    assert c.patch("/api/admin/chapters/101", headers=ADMIN, json={"published": True}).status_code == 404
-    assert 101 not in [x["chapter"] for x in c.get("/api/attempts", headers=H(2)).json()]
+        assert 1001 not in [x["num"] for x in c.get("/api/chapters", headers=h).json()]
+        assert 1001 not in [x["chapter"] for x in c.get("/api/videos", headers=h).json()["chapters"]]
+        assert c.post("/api/chapters/1001/start", headers=h).status_code == 404
+    assert 1001 not in [x["num"] for x in c.get("/api/admin/chapters", headers=ADMIN).json()]
+    assert c.patch("/api/admin/chapters/1001", headers=ADMIN, json={"published": True}).status_code == 404
+    assert 1001 not in [x["chapter"] for x in c.get("/api/attempts", headers=H(2)).json()]
     assert all(x["score"] < 500 for x in c.get("/api/rating", headers=H(2)).json()["top"])
-    o = {"title": "Eski", "start_local": "2099-01-01T10:00", "duration_min": 10, "chapters": [101], "count": 5, "announce": False}
+    o = {"title": "Eski", "start_local": "2099-01-01T10:00", "duration_min": 10, "chapters": [1001], "count": 5, "announce": False}
     assert c.post("/api/admin/olympiads", headers=ADMIN, json=o).status_code == 422
 
 
@@ -560,7 +603,7 @@ def test_admin_stats_video_count_ignores_archive(c):
     from app.models import ARCHIVE_OFFSET, Chapter, Question, Video
 
     before = c.get("/api/admin/stats", headers=ADMIN).json()
-    assert before["questions"] == 300
+    assert before["questions"] == 1500
 
     async def run():
         async with Session() as s:
@@ -573,4 +616,4 @@ def test_admin_stats_video_count_ignores_archive(c):
 
     asyncio.run(run())
     after = c.get("/api/admin/stats", headers=ADMIN).json()
-    assert (after["videos"], after["questions"]) == (before["videos"], 300)
+    assert (after["videos"], after["questions"]) == (before["videos"], 1500)

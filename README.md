@@ -1,6 +1,6 @@
 # MEZON — Telegram bot va Web App
 
-Ilova kitobni tanishtiradi va buyurtma qabul qiladi. Unda 30 ta aralash variant (300 savol) bor, lekin foydalanuvchiga faqat admin ochgan variantlar ko'rinadi. Natijadan keyin har bir savolning video yechimini ko'rish mumkin. Olimpiadalar belgilangan vaqtda o'tadi va reyting chiqadi.
+Ilova kitobni tanishtiradi va buyurtma qabul qiladi. Unda 150 ta aralash variant (1500 savol; har 5 bobga 30 tadan) bor, lekin foydalanuvchiga faqat admin ochgan variantlar ko'rinadi. Natijadan keyin har bir savolning video yechimini ko'rish mumkin. Olimpiadalar belgilangan vaqtda o'tadi va reyting chiqadi.
 
 **Obuna hozircha o'chiq** (`SUBSCRIPTIONS=0`): videolar cheklovsiz bepul, obuna va to'lov hech qayerda ko'rinmaydi. Yoqish uchun `.env` ga `SUBSCRIPTIONS=1` yozib, `docker compose up -d` qiling. Shunda oyiga 3 ta video bepul bo'ladi, qolgani obuna bilan (pastdagi "Obuna" bo'limi).
 
@@ -20,7 +20,7 @@ Ilova kitobni tanishtiradi va buyurtma qabul qiladi. Unda 30 ta aralash variant 
 | `media/videos/` | Admin yuklagan video yechimlar (avtomatik yaratiladi) |
 | `data/mezon.db` | Baza (avtomatik yaratiladi) |
 | `tools/extract_tests.py` | Kitob PDF'idan savollarni qayta chiqarish |
-| `tools/build_variants.py` | `../testlar-1-5-bob` dagi 300 testdan 30 variant: rasmlar + `seed/variants.json` |
+| `tools/build_variants.py` | `../testlar-A-B-bob` dagi 5 × 300 testdan 150 variant: rasmlar + `seed/variants.json` |
 
 ## 1. Tayyorgarlik
 

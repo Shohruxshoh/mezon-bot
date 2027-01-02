@@ -34,7 +34,7 @@ class User(Base):
         return f"{self.first_name or ''} {self.last_name or ''}".strip() or (self.tg_name or "")
 
 
-ARCHIVE_OFFSET = 100  # eski kitob testlari (1–25-bob) 101–125 raqamga o'tkazilgan: hech qayerda ko'rinmaydi
+ARCHIVE_OFFSET = 1000  # eski kitob testlari (1–25-bob) 1001–1025 raqamga o'tkazilgan: hech qayerda ko'rinmaydi
 
 
 class Chapter(Base):
